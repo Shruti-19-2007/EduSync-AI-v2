@@ -1,20 +1,62 @@
-export default function LoginPage() {
+import { useState } from "react";
+
+export default function LoginPage({ setCurrentPage, setUserRole }) {
+  const [email, setEmail] = useState("");
+
+  const [password, setPassword] = useState("");
+
+  const [role, setRole] = useState("Teacher");
+
+  const handleLogin = () => {
+    if (email === "" || password === "") {
+      alert("Please fill all fields");
+      return;
+    }
+
+    setUserRole(role);
+
+    if (role === "Teacher") {
+      setCurrentPage("teacher");
+    } else {
+      setCurrentPage("parent");
+    }
+  };
+
   return (
     <div style={styles.container}>
       <div style={styles.card}>
-        <h1 style={styles.title}>EduSync AI</h1>
+        <h1>EduSync AI</h1>
 
-        <p style={styles.subtitle}>Smart School Management System</p>
+        <p>Smart School Management System</p>
 
-        <input type="email" placeholder="Enter Email" style={styles.input} />
+        <input
+          type="email"
+          placeholder="Enter Email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          style={styles.input}
+        />
 
         <input
           type="password"
           placeholder="Enter Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
           style={styles.input}
         />
 
-        <button style={styles.button}>Login</button>
+        <select
+          value={role}
+          onChange={(e) => setRole(e.target.value)}
+          style={styles.input}
+        >
+          <option>Teacher</option>
+          <option>Parent</option>
+        </select>
+
+        <button style={styles.button} onClick={handleLogin}>
+          Login
+        </button>
       </div>
     </div>
   );
@@ -23,42 +65,33 @@ export default function LoginPage() {
 const styles = {
   container: {
     height: "100vh",
-    backgroundColor: "#e3f2fd",
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
+    backgroundColor: "#e3f2fd",
   },
 
   card: {
     backgroundColor: "white",
     padding: "40px",
     borderRadius: "10px",
-    width: "320px",
-    textAlign: "center",
+    width: "350px",
     boxShadow: "0px 0px 10px rgba(0,0,0,0.2)",
-  },
-
-  title: {
-    color: "#1565c0",
-    marginBottom: "10px",
-  },
-
-  subtitle: {
-    marginBottom: "20px",
-    color: "gray",
+    textAlign: "center",
   },
 
   input: {
     width: "100%",
-    padding: "10px",
-    marginBottom: "15px",
+    padding: "12px",
+    marginTop: "15px",
     borderRadius: "5px",
     border: "1px solid #ccc",
   },
 
   button: {
     width: "100%",
-    padding: "10px",
+    padding: "12px",
+    marginTop: "20px",
     backgroundColor: "#1565c0",
     color: "white",
     border: "none",
