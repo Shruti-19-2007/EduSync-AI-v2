@@ -1,4 +1,12 @@
+import AttendanceChart from "../components/AttendanceChart";
+
+import { db } from "../firebase";
+
+import { collection, addDoc, getDocs } from "firebase/firestore";
+
 import { useState } from "react";
+
+import { useEffect } from "react";
 
 export default function AttendancePage() {
   const [students, setStudents] = useState([
@@ -53,20 +61,31 @@ export default function AttendancePage() {
   };
 
   // Add Student
-  const addStudent = () => {
+  const addStudent = async () => {
     if (newStudent.trim() === "") {
       return;
     }
 
     const student = {
-      id: students.length + 1,
       name: newStudent,
       status: "Present",
     };
 
-    setStudents([...students, student]);
+    try {
+      await addDoc(collection(db, "students"), student);
 
-    setNewStudent("");
+      setStudents([
+        ...students,
+        {
+          id: students.length + 1,
+          ...student,
+        },
+      ]);
+
+      setNewStudent("");
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   //Delete student
@@ -116,6 +135,22 @@ export default function AttendancePage() {
     (presentStudents / totalStudents) *
     100
   ).toFixed(1);
+
+  useEffect(() => {
+    const fetchStudents = async () => {
+      const querySnapshot = await getDocs(collection(db, "students"));
+
+      const studentData = querySnapshot.docs.map((doc, index) => ({
+        id: index + 1,
+
+        ...doc.data(),
+      }));
+
+      setStudents(studentData);
+    };
+
+    fetchStudents();
+  }, []);
 
   return (
     <div style={styles.container}>
@@ -258,6 +293,7 @@ export default function AttendancePage() {
             ))}
         </tbody>
       </table>
+      <AttendanceChart present={presentStudents} absent={absentStudents} />
     </div>
   );
 }
