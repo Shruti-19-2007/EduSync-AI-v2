@@ -3,12 +3,13 @@ import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_AUTH_DOMAIN",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_STORAGE_BUCKET",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID",
+  apiKey: "AIzaSyAviu1o00YE1FcmiOP80wR35NnRHjYtdLY",
+  authDomain: "edusyncai-7d037.firebaseapp.com",
+  projectId: "edusyncai-7d037",
+  storageBucket: "edusyncai-7d037.firebasestorage.app",
+  messagingSenderId: "810987234327",
+  appId: "1:810987234327:web:80f7b7e3efe731024f2852",
+  measurementId: "G-CM36MK2VVF",
 };
 
 const app = initializeApp(firebaseConfig);
