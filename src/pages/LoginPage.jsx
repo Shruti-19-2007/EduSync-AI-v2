@@ -1,5 +1,9 @@
 import { useState } from "react";
 
+import { signInWithEmailAndPassword } from "firebase/auth";
+
+import { auth } from "../firebase";
+
 export default function LoginPage({ setCurrentPage, setUserRole }) {
   const [email, setEmail] = useState("");
 
@@ -7,18 +11,26 @@ export default function LoginPage({ setCurrentPage, setUserRole }) {
 
   const [role, setRole] = useState("Teacher");
 
-  const handleLogin = () => {
+  const handleLogin = async () => {
     if (email === "" || password === "") {
       alert("Please fill all fields");
       return;
     }
 
-    setUserRole(role);
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
 
-    if (role === "Teacher") {
-      setCurrentPage("teacher");
-    } else {
-      setCurrentPage("parent");
+      alert("Login Successful");
+
+      setUserRole(role);
+
+      if (role === "Teacher") {
+        setCurrentPage("teacher");
+      } else {
+        setCurrentPage("parent");
+      }
+    } catch (error) {
+      alert(error.message);
     }
   };
 
