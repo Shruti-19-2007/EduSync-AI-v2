@@ -1,3 +1,5 @@
+import FaceAttendance from "../components/FaceAttendance";
+
 import AttendanceChart from "../components/AttendanceChart";
 
 import { db } from "../firebase";
@@ -155,7 +157,15 @@ export default function AttendancePage() {
   return (
     <div style={styles.container}>
       <h1>Attendance Management</h1>
+      return (
+      <div style={styles.container}>
+        <h1>Attendance Management</h1>
 
+        <FaceAttendance />
+
+        {/* Existing attendance table */}
+      </div>
+      );
       {/* Attendance percentage */}
       <div style={styles.analyticsContainer}>
         <div style={styles.analyticsCard}>
@@ -178,7 +188,6 @@ export default function AttendancePage() {
           <p>{attendancePercentage}%</p>
         </div>
       </div>
-
       {/* Add Student Form */}
       <div style={styles.formContainer}>
         <input
@@ -193,7 +202,6 @@ export default function AttendancePage() {
           Add Student
         </button>
       </div>
-
       <input
         type="text"
         placeholder="Search student..."
@@ -201,7 +209,6 @@ export default function AttendancePage() {
         onChange={(e) => setSearchTerm(e.target.value)}
         style={styles.searchInput}
       />
-
       {/* Attendance Table */}
       <table style={styles.table}>
         <thead>
