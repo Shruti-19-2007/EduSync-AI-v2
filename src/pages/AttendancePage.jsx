@@ -154,69 +154,12 @@ export default function AttendancePage() {
     fetchStudents();
   }, []);
 
-
   return (
     <div style={styles.container}>
       <h1>Attendance Management</h1>
-  
+
       <FaceAttendance />
-  
-      {/* Attendance percentage */}
-      <div style={styles.analyticsContainer}>
-        <div style={styles.analyticsCard}>
-          <h3>Total Students</h3>
-          <p>{totalStudents}</p>
-        </div>
-  
-        <div style={styles.analyticsCard}>
-          <h3>Present</h3>
-          <p>{presentStudents}</p>
-        </div>
-  
-        <div style={styles.analyticsCard}>
-          <h3>Absent</h3>
-          <p>{absentStudents}</p>
-        </div>
-  
-        <div style={styles.analyticsCard}>
-          <h3>Attendance %</h3>
-          <p>{attendancePercentage}%</p>
-        </div>
-      </div>
-  
-      {/* Add Student Form */}
-      <div style={styles.formContainer}>
-        <input
-          type="text"
-          placeholder="Enter student name"
-          value={newStudent}
-          onChange={(e) => setNewStudent(e.target.value)}
-          style={styles.input}
-        />
-  
-        <button style={styles.addButton} onClick={addStudent}>
-          Add Student
-        </button>
-      </div>
-  
-      <input
-        type="text"
-        placeholder="Search student..."
-        value={searchTerm}
-        onChange={(e) => setSearchTerm(e.target.value)}
-        style={styles.searchInput}
-      />
-  
-      {/* Attendance Table */}
-  
-      {/* Keep your complete table code here */}
-  
-      <AttendanceChart
-        present={presentStudents}
-        absent={absentStudents}
-      />
-    </div>
-  );
+
       {/* Attendance percentage */}
       <div style={styles.analyticsContainer}>
         <div style={styles.analyticsCard}>
@@ -239,6 +182,7 @@ export default function AttendancePage() {
           <p>{attendancePercentage}%</p>
         </div>
       </div>
+
       {/* Add Student Form */}
       <div style={styles.formContainer}>
         <input
@@ -253,6 +197,7 @@ export default function AttendancePage() {
           Add Student
         </button>
       </div>
+
       <input
         type="text"
         placeholder="Search student..."
@@ -260,20 +205,16 @@ export default function AttendancePage() {
         onChange={(e) => setSearchTerm(e.target.value)}
         style={styles.searchInput}
       />
+
       {/* Attendance Table */}
       <table style={styles.table}>
         <thead>
           <tr>
             <th style={styles.th}>ID</th>
-
             <th style={styles.th}>Student Name</th>
-
             <th style={styles.th}>Status</th>
-
             <th style={styles.th}>Action</th>
-
             <th style={styles.th}>Delete</th>
-
             <th style={styles.th}>Edit</th>
           </tr>
         </thead>
@@ -283,7 +224,6 @@ export default function AttendancePage() {
             .filter((student) =>
               student.name.toLowerCase().includes(searchTerm.toLowerCase())
             )
-
             .map((student) => (
               <tr key={student.id}>
                 <td style={styles.td}>{student.id}</td>
@@ -304,9 +244,7 @@ export default function AttendancePage() {
                 <td
                   style={{
                     ...styles.td,
-
                     color: student.status === "Present" ? "green" : "red",
-
                     fontWeight: "bold",
                   }}
                 >
@@ -330,6 +268,7 @@ export default function AttendancePage() {
                     Delete
                   </button>
                 </td>
+
                 <td style={styles.td}>
                   {editingId === student.id ? (
                     <button
@@ -351,6 +290,7 @@ export default function AttendancePage() {
             ))}
         </tbody>
       </table>
+
       <AttendanceChart present={presentStudents} absent={absentStudents} />
     </div>
   );
