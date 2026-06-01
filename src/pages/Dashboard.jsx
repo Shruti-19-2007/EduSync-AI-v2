@@ -1,15 +1,20 @@
+import logo from "../assets/edusync-logo.png";
+
 export default function Dashboard() {
   return (
     <div style={styles.container}>
       {/* Sidebar */}
       <div style={styles.sidebar}>
-        <h2>EduSync AI</h2>
-
         <p>Dashboard</p>
         <p>Attendance</p>
         <p>Homework</p>
         <p>PTM Schedule</p>
         <p>Notifications</p>
+      </div>
+
+      <div style={styles.logoContainer}>
+        <img src={logo} alt="EduSync AI" style={styles.logo} />
+        <h1>EduSync AI</h1>
       </div>
 
       {/* Main Content */}
@@ -73,5 +78,17 @@ const styles = {
     padding: "20px",
     borderRadius: "10px",
     boxShadow: "0px 0px 8px rgba(0,0,0,0.1)",
+  },
+  logoContainer: {
+    display: "flex",
+    alignItems: "center",
+    gap: "15px",
+    marginBottom: "20px",
+  },
+
+  logo: {
+    width: "80px",
+    height: "80px",
+    objectFit: "contain",
   },
 };

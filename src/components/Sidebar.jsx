@@ -1,7 +1,13 @@
+import logo from "../assets/edusync-logo.png";
+
 export default function Sidebar({ setPage }) {
   return (
     <div style={styles.sidebar}>
-      <h2>duSync AI</h2>
+      {/* Logo */}
+      <div style={styles.logoContainer}>
+        <img src={logo} alt="EduSync AI" style={styles.logo} />
+        <h2>EduSync AI</h2>
+      </div>
 
       <button style={styles.button} onClick={() => setPage("attendance")}>
         Attendance
@@ -23,24 +29,17 @@ export default function Sidebar({ setPage }) {
 }
 
 const styles = {
-  sidebar: {
-    width: "250px",
-    height: "100vh",
-    backgroundColor: "#1565c0",
-    color: "white",
-    padding: "20px",
+  logoContainer: {
     display: "flex",
     flexDirection: "column",
-    gap: "15px",
+    alignItems: "center",
+    marginBottom: "20px",
   },
 
-  button: {
-    padding: "12px",
-    border: "none",
-    borderRadius: "5px",
-    cursor: "pointer",
-    backgroundColor: "white",
-    color: "#1565c0",
-    fontWeight: "bold",
+  logo: {
+    width: "100px",
+    height: "100px",
+    objectFit: "contain",
+    marginBottom: "10px",
   },
 };

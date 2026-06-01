@@ -1,6 +1,8 @@
 import AttendanceChart from "../components/AttendanceChart";
 import NotificationsForm from "../components/NotificationForm";
 
+import logo from "../assets/edusync-logo.png";
+
 export default function ParentDashboard() {
   const student = {
     name: "Rahul Sharma",
@@ -36,6 +38,11 @@ export default function ParentDashboard() {
         <p>
           <strong>Contact:</strong> {student.contact}
         </p>
+      </div>
+
+      <div style={styles.logoContainer}>
+        <img src={logo} alt="EduSync AI" style={styles.logo} />
+        <h1>EduSync AI</h1>
       </div>
 
       {/* Attendance Summary */}
@@ -161,5 +168,18 @@ const styles = {
   td: {
     border: "1px solid #ccc",
     padding: "12px",
+  },
+
+  logoContainer: {
+    display: "flex",
+    alignItems: "center",
+    gap: "15px",
+    marginBottom: "20px",
+  },
+
+  logo: {
+    width: "80px",
+    height: "80px",
+    objectFit: "contain",
   },
 };
