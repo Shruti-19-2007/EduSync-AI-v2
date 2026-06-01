@@ -1,50 +1,44 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { db } from "../firebase";
-import { collection, addDoc } from "firebase/firestore";
+import { collection, getDocs } from "firebase/firestore";
 
-export default function NotificationForm() {
-  const [title, setTitle] = useState("");
-  const [message, setMessage] = useState("");
+export default function NotificationsList() {
+  const [notifications, setNotifications] = useState([]);
 
-  const addNotification = async () => {
-    if (!title || !message) return;
+  useEffect(() => {
+    const fetchNotifications = async () => {
+      const snapshot = await getDocs(collection(db, "notifications"));
 
-    await addDoc(collection(db, "notifications"), {
-      title,
-      message,
-      date: new Date().toLocaleDateString(),
-    });
+      const data = snapshot.docs.map((doc) => ({
+        id: doc.id,
+        ...doc.data(),
+      }));
 
-    setTitle("");
-    setMessage("");
+      setNotifications(data);
+    };
 
-    alert("Notification Added");
-  };
+    fetchNotifications();
+  }, []);
 
   return (
-    <div>
-      <h2>Teacher Notifications</h2>
+    <div style={{ marginTop: "30px" }}>
+      <h2>School Notifications</h2>
 
-      <input
-        type="text"
-        placeholder="Title"
-        value={title}
-        onChange={(e) => setTitle(e.target.value)}
-      />
-
-      <br />
-      <br />
-
-      <textarea
-        placeholder="Notification Message"
-        value={message}
-        onChange={(e) => setMessage(e.target.value)}
-      />
-
-      <br />
-      <br />
-
-      <button onClick={addNotification}>Send Notification</button>
+      {notifications.map((item) => (
+        <div
+          key={item.id}
+          style={{
+            backgroundColor: "#f5f5f5",
+            padding: "15px",
+            marginBottom: "10px",
+            borderRadius: "8px",
+          }}
+        >
+          <h3>{item.title}</h3>
+          <p>{item.message}</p>
+          <small>{item.date}</small>
+        </div>
+      ))}
     </div>
   );
 }

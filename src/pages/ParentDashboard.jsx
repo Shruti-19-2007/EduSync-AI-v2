@@ -1,4 +1,5 @@
 import AttendanceChart from "../components/AttendanceChart";
+import NotificationsForm from "../components/NotificationForm";
 
 export default function ParentDashboard() {
   const student = {
@@ -100,6 +101,7 @@ export default function ParentDashboard() {
           regular attendance.
         </p>
       </div>
+      <NotificationsForm />
     </div>
   );
 }
