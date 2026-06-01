@@ -15,6 +15,7 @@ export default function StudentDashboard() {
     <div style={styles.container}>
       <h1>Student Dashboard</h1>
 
+      {/* Summary Cards */}
       <div style={styles.cardContainer}>
         <div style={styles.card}>
           <h3>Attendance</h3>
@@ -32,20 +33,55 @@ export default function StudentDashboard() {
         </div>
       </div>
 
+      {/* Student Profile */}
       <div style={styles.profileCard}>
         <h2>{student.name}</h2>
+
         <p>
           <strong>Roll No:</strong> {student.rollNo}
         </p>
+
         <p>
           <strong>Class:</strong> {student.class}
         </p>
       </div>
 
+      {/* Attendance Analytics */}
       <AttendanceChart
         present={student.presentDays}
         absent={student.absentDays}
       />
+
+      {/* Recent Attendance */}
+      <div style={styles.historyCard}>
+        <h2>Recent Attendance</h2>
+
+        <table style={styles.table}>
+          <thead>
+            <tr>
+              <th style={styles.th}>Date</th>
+              <th style={styles.th}>Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td style={styles.td}>31-05-2026</td>
+              <td style={styles.td}>Present</td>
+            </tr>
+
+            <tr>
+              <td style={styles.td}>30-05-2026</td>
+              <td style={styles.td}>Absent</td>
+            </tr>
+
+            <tr>
+              <td style={styles.td}>29-05-2026</td>
+              <td style={styles.td}>Present</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
@@ -53,14 +89,6 @@ export default function StudentDashboard() {
 const styles = {
   container: {
     padding: "30px",
-  },
-
-  card: {
-    backgroundColor: "#ffffff",
-    padding: "25px",
-    borderRadius: "10px",
-    boxShadow: "0px 0px 10px rgba(0,0,0,0.1)",
-    maxWidth: "500px",
   },
 
   cardContainer: {
@@ -83,5 +111,28 @@ const styles = {
     padding: "20px",
     borderRadius: "10px",
     boxShadow: "0 0 10px rgba(0,0,0,0.1)",
+    marginBottom: "30px",
+  },
+
+  historyCard: {
+    marginTop: "30px",
+  },
+
+  table: {
+    width: "100%",
+    borderCollapse: "collapse",
+    marginTop: "15px",
+  },
+
+  th: {
+    border: "1px solid #ccc",
+    padding: "12px",
+    backgroundColor: "#1565c0",
+    color: "white",
+  },
+
+  td: {
+    border: "1px solid #ccc",
+    padding: "12px",
   },
 };

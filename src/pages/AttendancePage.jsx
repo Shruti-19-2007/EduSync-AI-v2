@@ -133,10 +133,10 @@ export default function AttendancePage() {
     (student) => student.status === "Absent"
   ).length;
 
-  const attendancePercentage = (
-    (presentStudents / totalStudents) *
-    100
-  ).toFixed(1);
+  const attendancePercentage =
+    totalStudents > 0
+      ? ((presentStudents / totalStudents) * 100).toFixed(1)
+      : 0;
 
   useEffect(() => {
     const fetchStudents = async () => {
@@ -218,6 +218,8 @@ export default function AttendancePage() {
             <th style={styles.th}>Edit</th>
           </tr>
         </thead>
+
+        <tbody></tbody>
 
         <tbody>
           {students
