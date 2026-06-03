@@ -1,6 +1,10 @@
 import { useState } from "react";
+
+import { auth, db } from "../firebase";
+
 import { signInWithEmailAndPassword } from "firebase/auth";
-import { auth } from "../firebase";
+
+import { collection, getDocs } from "firebase/firestore";
 
 export default function LoginPage({ setPage }) {
   const [email, setEmail] = useState("");
@@ -9,17 +13,38 @@ export default function LoginPage({ setPage }) {
 
   const handleLogin = async () => {
     try {
-      await signInWithEmailAndPassword(auth, email, password);
+      const userCredential = await signInWithEmailAndPassword(
+        auth,
+        email,
+        password
+      );
 
-      if (email === "teacher@gmail.com") {
+      const loggedInEmail = userCredential.user.email;
+
+      const snapshot = await getDocs(collection(db, "email"));
+
+      let role = "";
+
+      snapshot.forEach((doc) => {
+        const data = doc.data();
+
+        if (data.email === loggedInEmail) {
+          role = data.role;
+        }
+      });
+
+      if (role === "teacher") {
         setPage("attendance");
-      } else if (email === "student@gmail.com") {
+      } else if (role === "student") {
         setPage("student");
-      } else if (email === "parent@gmail.com") {
+      } else if (role === "parent") {
         setPage("parent");
+      } else {
+        alert("Role not found");
       }
-    } catch (err) {
-      setError("Invalid Email or Password");
+    } catch (error) {
+      console.log(error);
+      alert(error.message);
     }
   };
 
