@@ -1,7 +1,6 @@
 import { useState } from "react";
 import AttendanceChart from "../components/AttendanceChart";
 import NotificationsForm from "../components/NotificationForm";
-import logo from "../assets/edusync-logo.png";
 
 export default function StudentDashboard() {
   const [student] = useState({
@@ -15,7 +14,14 @@ export default function StudentDashboard() {
 
   return (
     <div style={styles.container}>
-      <h1>Student Dashboard</h1>
+      <h1
+        style={{
+          marginBottom: "30px",
+          color: "#1565c0",
+        }}
+      >
+        Student Dashboard
+      </h1>
 
       {/* Summary Cards */}
       <div style={styles.cardContainer}>
@@ -33,12 +39,6 @@ export default function StudentDashboard() {
           <h3>Absent Days</h3>
           <p>{student.absentDays}</p>
         </div>
-      </div>
-
-      {/* logo */}
-      <div style={styles.logoContainer}>
-        <img src={logo} alt="EduSync AI" style={styles.logo} />
-        <h1>EduSync AI</h1>
       </div>
 
       {/* Student Profile */}
@@ -110,17 +110,18 @@ const styles = {
   card: {
     backgroundColor: "#1565c0",
     color: "white",
-    padding: "20px",
-    borderRadius: "10px",
+    padding: "25px",
+    borderRadius: "12px",
     textAlign: "center",
+    boxShadow: "0 4px 10px rgba(0,0,0,0.1)",
   },
 
   profileCard: {
     backgroundColor: "white",
-    padding: "20px",
-    borderRadius: "10px",
-    boxShadow: "0 0 10px rgba(0,0,0,0.1)",
-    marginBottom: "30px",
+    padding: "25px",
+    borderRadius: "12px",
+    boxShadow: "0 2px 10px rgba(0,0,0,0.1)",
+    marginTop: "20px",
   },
 
   historyCard: {
