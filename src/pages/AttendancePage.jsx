@@ -292,7 +292,7 @@ export default function AttendancePage() {
             ))}
         </tbody>
       </table>
-
+      <button onClick={() => window.location.reload()}>Logout</button>
       <AttendanceChart present={presentStudents} absent={absentStudents} />
     </div>
   );
