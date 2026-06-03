@@ -6,7 +6,7 @@ import { signInWithEmailAndPassword } from "firebase/auth";
 
 import { collection, getDocs } from "firebase/firestore";
 
-export default function LoginPage({ setPage }) {
+export default function LoginPage({ setPage, setRole }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -28,16 +28,27 @@ export default function LoginPage({ setPage }) {
       snapshot.forEach((doc) => {
         const data = doc.data();
 
-        if (data.email === loggedInEmail) {
+        console.log("Firestore Record:", data);
+
+        if (
+          data.email?.trim().toLowerCase() ===
+          loggedInEmail?.trim().toLowerCase()
+        ) {
           role = data.role;
         }
       });
 
+      console.log("Logged In Email:", loggedInEmail);
+      console.log("Role Found:", role);
+
       if (role === "teacher") {
+        setRole("teacher");
         setPage("attendance");
       } else if (role === "student") {
+        setRole("student");
         setPage("student");
       } else if (role === "parent") {
+        setRole("parent");
         setPage("parent");
       } else {
         alert("Role not found");

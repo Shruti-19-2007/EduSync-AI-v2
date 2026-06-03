@@ -91,7 +91,6 @@ export default function StudentDashboard() {
         </table>
       </div>
       <NotificationsForm />
-      <button onClick={() => window.location.reload()}>Logout</button>
     </div>
   );
 }

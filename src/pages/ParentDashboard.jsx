@@ -102,7 +102,6 @@ export default function ParentDashboard() {
         </p>
       </div>
       <NotificationsForm />
-      <button onClick={() => window.location.reload()}>Logout</button>
     </div>
   );
 }
