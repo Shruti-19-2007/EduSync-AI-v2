@@ -52,7 +52,7 @@ export default function Sidebar({ setPage, role }) {
       {role === "student" && (
         <>
           <button style={styles.button} onClick={() => setPage("student")}>
-            Dashboard
+            Student Dashboard
           </button>
 
           <button style={styles.button} onClick={() => setPage("homework")}>

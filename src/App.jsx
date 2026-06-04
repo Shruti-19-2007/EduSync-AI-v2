@@ -7,6 +7,11 @@ import AttendancePage from "./pages/AttendancePage";
 import StudentDashboard from "./pages/StudentDashboard";
 import ParentDashboard from "./pages/ParentDashboard";
 import ReportsPage from "./pages/ReportsPage";
+import HomeworkPage from "./pages/HomeworkPage";
+import AttendanceHistory from "./pages/AttendanceHistory";
+import PTMPage from "./pages/PTMPage";
+import PTMScheduler from "./pages/PTMScheduler";
+import NotificationsPage from "./pages/NotificationsPage";
 
 export default function App() {
   const [page, setPage] = useState("login");
@@ -26,6 +31,16 @@ export default function App() {
         {page === "parent" && <ParentDashboard />}
 
         {page === "reports" && <ReportsPage />}
+
+        {page === "homework" && <HomeworkPage />}
+
+        {page === "history" && <AttendanceHistory />}
+
+        {page === "ptm" && <PTMPage />}
+
+        {page === "ptmscheduler" && <PTMScheduler />}
+
+        {page === "notifications" && <NotificationsPage />}
       </div>
     </div>
   );
