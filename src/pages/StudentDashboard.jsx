@@ -54,6 +54,16 @@ export default function StudentDashboard() {
         </p>
       </div>
 
+      <div style={styles.card}>
+        <h3>Total Homework</h3>
+        <p>12</p>
+      </div>
+
+      <div style={styles.card}>
+        <h3>Pending</h3>
+        <p>4</p>
+      </div>
+
       {/* Attendance Analytics */}
       <AttendanceChart
         present={student.presentDays}

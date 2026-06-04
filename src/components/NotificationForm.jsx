@@ -1,44 +1,92 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { db } from "../firebase";
-import { collection, getDocs } from "firebase/firestore";
+import { collection, addDoc } from "firebase/firestore";
 
-export default function NotificationsList() {
-  const [notifications, setNotifications] = useState([]);
+export default function NotificationForm() {
+  const [title, setTitle] = useState("");
+  const [message, setMessage] = useState("");
 
-  useEffect(() => {
-    const fetchNotifications = async () => {
-      const snapshot = await getDocs(collection(db, "notifications"));
+  const sendNotification = async () => {
+    if (!title || !message) {
+      alert("Please fill all fields");
+      return;
+    }
 
-      const data = snapshot.docs.map((doc) => ({
-        id: doc.id,
-        ...doc.data(),
-      }));
+    try {
+      await addDoc(collection(db, "notifications"), {
+        title,
+        message,
+        date: new Date().toLocaleString(),
+      });
 
-      setNotifications(data);
-    };
+      alert("Notification Sent");
 
-    fetchNotifications();
-  }, []);
+      setTitle("");
+      setMessage("");
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   return (
-    <div style={{ marginTop: "30px" }}>
-      <h2>School Notifications</h2>
+    <div style={styles.container}>
+      <h2>Send Notification</h2>
 
-      {notifications.map((item) => (
-        <div
-          key={item.id}
-          style={{
-            backgroundColor: "#f5f5f5",
-            padding: "15px",
-            marginBottom: "10px",
-            borderRadius: "8px",
-          }}
-        >
-          <h3>{item.title}</h3>
-          <p>{item.message}</p>
-          <small>{item.date}</small>
-        </div>
-      ))}
+      <input
+        type="text"
+        placeholder="Notification Title"
+        value={title}
+        onChange={(e) => setTitle(e.target.value)}
+        style={styles.input}
+      />
+
+      <textarea
+        placeholder="Write message..."
+        value={message}
+        onChange={(e) => setMessage(e.target.value)}
+        style={styles.textarea}
+      />
+
+      <button onClick={sendNotification} style={styles.button}>
+        Send Notification
+      </button>
     </div>
   );
 }
+
+const styles = {
+  container: {
+    backgroundColor: "white",
+    padding: "25px",
+    borderRadius: "12px",
+    boxShadow: "0 2px 10px rgba(0,0,0,0.1)",
+    marginTop: "20px",
+  },
+
+  input: {
+    width: "100%",
+    padding: "12px",
+    marginBottom: "15px",
+    borderRadius: "8px",
+    border: "1px solid #ccc",
+  },
+
+  textarea: {
+    width: "100%",
+    minHeight: "120px",
+    padding: "12px",
+    marginBottom: "15px",
+    borderRadius: "8px",
+    border: "1px solid #ccc",
+  },
+
+  button: {
+    backgroundColor: "#1565c0",
+    color: "white",
+    border: "none",
+    padding: "12px 20px",
+    borderRadius: "8px",
+    cursor: "pointer",
+    fontWeight: "bold",
+  },
+};

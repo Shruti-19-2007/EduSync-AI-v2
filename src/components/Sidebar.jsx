@@ -46,6 +46,14 @@ export default function Sidebar({ setPage, role }) {
           <button style={styles.button} onClick={() => setPage("ptmscheduler")}>
             PTM Scheduler
           </button>
+
+          <button style={() => setPage("homeworkmanagement")}>
+            Homework Management
+          </button>
+
+          <button style={() => setPage("submissions")}>
+            Student Submissions
+          </button>
         </>
       )}
       {/* Student Menu */}
@@ -55,12 +63,17 @@ export default function Sidebar({ setPage, role }) {
             Student Dashboard
           </button>
 
-          <button style={styles.button} onClick={() => setPage("homework")}>
-            Homework
-          </button>
+          <button style={() => setPage("homework")}>Homework</button>
 
           <button style={styles.button} onClick={() => setPage("history")}>
             Attendance History
+          </button>
+
+          <button
+            style={styles.button}
+            onClick={() => setPage("notifications")}
+          >
+            Notifications
           </button>
         </>
       )}
@@ -77,6 +90,13 @@ export default function Sidebar({ setPage, role }) {
 
           <button style={styles.button} onClick={() => setPage("history")}>
             Attendance History
+          </button>
+
+          <button
+            style={styles.button}
+            onClick={() => setPage("notifications")}
+          >
+            Notifications
           </button>
         </>
       )}
