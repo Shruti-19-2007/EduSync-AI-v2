@@ -11,6 +11,7 @@ import { useState } from "react";
 import { useEffect } from "react";
 
 export default function AttendancePage() {
+  console.log("Teacher Dashboard Loaded");
   const [students, setStudents] = useState([
     {
       id: 1,
@@ -74,17 +75,11 @@ export default function AttendancePage() {
     };
 
     try {
-      await addDoc(collection(db, "students"), student);
-
-      setStudents([
-        ...students,
-        {
-          id: students.length + 1,
-          ...student,
-        },
-      ]);
-
-      setNewStudent("");
+      await addDoc(collection(db, "attendance"), {
+        studentName: student.name,
+        status: student.status,
+        date: new Date().toLocaleDateString(),
+      });
     } catch (error) {
       console.log(error);
     }
@@ -218,8 +213,6 @@ export default function AttendancePage() {
             <th style={styles.th}>Edit</th>
           </tr>
         </thead>
-
-        <tbody></tbody>
 
         <tbody>
           {students

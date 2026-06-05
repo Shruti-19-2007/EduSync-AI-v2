@@ -1,4 +1,7 @@
 import { useState } from "react";
+import { db } from "../firebase";
+import { collection, addDoc, getDocs } from "firebase/firestore";
+import { useEffect } from "react";
 
 export default function PTMScheduler() {
   const [parentName, setParentName] = useState("");
@@ -9,24 +12,40 @@ export default function PTMScheduler() {
 
   const [meetings, setMeetings] = useState([]);
 
-  const bookMeeting = () => {
-    if (parentName === "" || date === "" || time === "") {
-      return;
+  const bookMeeting = async () => {
+    if (!parentName || !date || !time) return;
+
+    try {
+      await addDoc(collection(db, "ptmMeetings"), {
+        parentName,
+        date,
+        time,
+      });
+
+      fetchMeetings();
+
+      setParentName("");
+      setDate("");
+      setTime("");
+    } catch (error) {
+      console.log(error);
     }
-
-    const newMeeting = {
-      id: meetings.length + 1,
-      parentName,
-      date,
-      time,
-    };
-
-    setMeetings([...meetings, newMeeting]);
-
-    setParentName("");
-    setDate("");
-    setTime("");
   };
+
+  const fetchMeetings = async () => {
+    const snapshot = await getDocs(collection(db, "ptmMeetings"));
+
+    const data = snapshot.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data(),
+    }));
+
+    setMeetings(data);
+  };
+
+  useEffect(() => {
+    fetchMeetings();
+  }, []);
 
   return (
     <div style={styles.container}>

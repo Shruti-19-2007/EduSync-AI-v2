@@ -1,8 +1,10 @@
 import { useState } from "react";
 import AttendanceChart from "../components/AttendanceChart";
-import NotificationsForm from "../components/NotificationForm";
+import NotificationForm from "../components/NotificationForm";
+
 
 export default function StudentDashboard() {
+  console.log("Student Dashboard Loaded");
   const [student] = useState({
     name: "Rahul Sharma",
     rollNo: "101",
@@ -100,7 +102,7 @@ export default function StudentDashboard() {
           </tbody>
         </table>
       </div>
-      <NotificationsForm />
+      <NotificationForm />
     </div>
   );
 }

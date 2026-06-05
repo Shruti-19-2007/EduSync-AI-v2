@@ -17,31 +17,38 @@ export default function App() {
   const [page, setPage] = useState("login");
   const [role, setRole] = useState("");
 
-  return (
-    <div style={{ display: "flex" }}>
-      {page !== "login" && <Sidebar setPage={setPage} role={role} />}
+  console.log("Current Page:", page);
+  console.log("Current Role:", role);
 
-      <div style={{ flex: 1 }}>
-        {page === "login" && <LoginPage setPage={setPage} setRole={setRole} />}
-
-        {page === "attendance" && <AttendancePage />}
-
-        {page === "student" && <StudentDashboard />}
-
-        {page === "parent" && <ParentDashboard />}
-
-        {page === "reports" && <ReportsPage />}
-
-        {page === "homework" && <HomeworkPage />}
-
-        {page === "history" && <AttendanceHistory />}
-
-        {page === "ptm" && <PTMPage />}
-
-        {page === "ptmscheduler" && <PTMScheduler />}
-
-        {page === "notifications" && <NotificationsPage />}
+    return (
+      <div style={{ display: "flex" }}>
+        {page !== "login" && (
+          <Sidebar setPage={setPage} role={role} />
+        )}
+    
+        <div style={{ flex: 1 }}>
+          {page === "login" && (
+            <LoginPage setPage={setPage} setRole={setRole} />
+          )}
+    
+          {page === "attendance" && <AttendancePage />}
+    
+          {page === "student" && <StudentDashboard />}
+    
+          {page === "parent" && <ParentDashboard />}
+    
+          {page === "reports" && <ReportsPage />}
+    
+          {page === "homework" && <HomeworkPage />}
+    
+          {page === "history" && <AttendanceHistory />}
+    
+          {page === "ptm" && <PTMPage />}
+    
+          {page === "ptmscheduler" && <PTMScheduler />}
+    
+          {page === "notifications" && <NotificationsPage />}
+        </div>
       </div>
-    </div>
-  );
+    );
 }

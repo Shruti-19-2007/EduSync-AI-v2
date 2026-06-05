@@ -1,11 +1,8 @@
 import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 
-await addDoc(collection(db, "homework"), {
-  title,
-  description,
-  subject,
-  dueDate,
-});
+export default function HomeworkManagement() {
+  return <div>Homework Management</div>;
+}
 
 const fileRef = ref(storage, `homework/${file.name}`);
 

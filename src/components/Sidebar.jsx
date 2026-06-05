@@ -26,36 +26,51 @@ export default function Sidebar({ setPage, role }) {
         <h2>EduSync AI</h2>
       </div>
       {/* Teacher Menu */}
-      {role === "teacher" && (
-        <>
-          <button style={styles.button} onClick={() => setPage("attendance")}>
-            Attendance
-          </button>
+{role === "teacher" && (
+  <>
+    <button
+      style={styles.button}
+      onClick={() => setPage("attendance")}
+    >
+      Attendance
+    </button>
 
-          <button style={styles.button} onClick={() => setPage("reports")}>
-            Reports
-          </button>
+    <button
+      style={styles.button}
+      onClick={() => setPage("reports")}
+    >
+      Reports
+    </button>
 
-          <button
-            style={styles.button}
-            onClick={() => setPage("notifications")}
-          >
-            Notifications
-          </button>
+    <button
+      style={styles.button}
+      onClick={() => setPage("notifications")}
+    >
+      Notifications
+    </button>
 
-          <button style={styles.button} onClick={() => setPage("ptmscheduler")}>
-            PTM Scheduler
-          </button>
+    <button
+      style={styles.button}
+      onClick={() => setPage("ptmscheduler")}
+    >
+      PTM Scheduler
+    </button>
 
-          <button style={() => setPage("homeworkmanagement")}>
-            Homework Management
-          </button>
+    <button
+      style={styles.button}
+      onClick={() => setPage("homeworkmanagement")}
+    >
+      Homework Management
+    </button>
 
-          <button style={() => setPage("submissions")}>
-            Student Submissions
-          </button>
-        </>
-      )}
+    <button
+      style={styles.button}
+      onClick={() => setPage("submissions")}
+    >
+      Student Submissions
+    </button>
+  </>
+)}
       {/* Student Menu */}
       {role === "student" && (
         <>
@@ -63,7 +78,9 @@ export default function Sidebar({ setPage, role }) {
             Student Dashboard
           </button>
 
-          <button style={() => setPage("homework")}>Homework</button>
+          <button style={styles.button} onClick={() => setPage("homework")}>
+            Homework
+          </button>
 
           <button style={styles.button} onClick={() => setPage("history")}>
             Attendance History
@@ -106,6 +123,7 @@ export default function Sidebar({ setPage, role }) {
     </div>
   );
 }
+
 
 const styles = {
   logoContainer: {
