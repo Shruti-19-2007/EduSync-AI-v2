@@ -3,8 +3,8 @@ import { db } from "../firebase";
 import { collection, getDocs } from "firebase/firestore";
 
 export default function HomeworkPage() {
-  const [selectedFile, setSelectedFile] = useState(null);
   const [homeworks, setHomeworks] = useState([]);
+  const [selectedFile, setSelectedFile] = useState(null);
 
   useEffect(() => {
     const fetchHomework = async () => {

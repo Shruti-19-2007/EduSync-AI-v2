@@ -12,6 +12,8 @@ import AttendanceHistory from "./pages/AttendanceHistory";
 import PTMPage from "./pages/PTMPage";
 import PTMScheduler from "./pages/PTMScheduler";
 import NotificationsPage from "./pages/NotificationsPage";
+import HomeworkManagement from "./pages/HomeworkManagement";
+import StudentSubmissions from "./pages/StudentSubmissions";
 
 export default function App() {
   const [page, setPage] = useState("login");
@@ -20,35 +22,35 @@ export default function App() {
   console.log("Current Page:", page);
   console.log("Current Role:", role);
 
-    return (
-      <div style={{ display: "flex" }}>
-        {page !== "login" && (
-          <Sidebar setPage={setPage} role={role} />
-        )}
-    
-        <div style={{ flex: 1 }}>
-          {page === "login" && (
-            <LoginPage setPage={setPage} setRole={setRole} />
-          )}
-    
-          {page === "attendance" && <AttendancePage />}
-    
-          {page === "student" && <StudentDashboard />}
-    
-          {page === "parent" && <ParentDashboard />}
-    
-          {page === "reports" && <ReportsPage />}
-    
-          {page === "homework" && <HomeworkPage />}
-    
-          {page === "history" && <AttendanceHistory />}
-    
-          {page === "ptm" && <PTMPage />}
-    
-          {page === "ptmscheduler" && <PTMScheduler />}
-    
-          {page === "notifications" && <NotificationsPage />}
-        </div>
+  return (
+    <div style={{ display: "flex" }}>
+      {page !== "login" && <Sidebar setPage={setPage} role={role} />}
+
+      <div style={{ flex: 1 }}>
+        {page === "login" && <LoginPage setPage={setPage} setRole={setRole} />}
+
+        {page === "attendance" && <AttendancePage />}
+
+        {page === "student" && <StudentDashboard />}
+
+        {page === "parent" && <ParentDashboard />}
+
+        {page === "reports" && <ReportsPage />}
+
+        {page === "homework" && <HomeworkPage />}
+
+        {page === "history" && <AttendanceHistory />}
+
+        {page === "ptm" && <PTMPage />}
+
+        {page === "ptmscheduler" && <PTMScheduler />}
+
+        {page === "notifications" && <NotificationsPage />}
+
+        {page === "homeworkmanagement" && <HomeworkManagement />}
+
+        {page === "submissions" && <StudentSubmissions />}
       </div>
-    );
+    </div>
+  );
 }
