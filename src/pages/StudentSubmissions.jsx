@@ -17,6 +17,8 @@ export default function StudentSubmissions() {
           ...doc.data(),
         }));
 
+        console.log("Fetched Submissions:", data);
+
         setSubmissions(data);
       } catch (error) {
         console.log(error);
@@ -46,11 +48,11 @@ export default function StudentSubmissions() {
             <tr key={submission.id}>
               <td style={styles.td}>{submission.studentName}</td>
 
-              <td style={styles.td}>{submission.homeworkTitle}</td>
+              <td style={styles.td}>{submission.homeworkId}</td>
 
-              <td style={styles.td}>{submission.submittedAt}</td>
+              <td style={styles.td}>{submission.date}</td>
 
-              <td style={styles.td}>{submission.status}</td>
+              <td style={styles.td}>Submitted</td>
 
               <td style={styles.td}>
                 <a href={submission.fileUrl} target="_blank" rel="noreferrer">
