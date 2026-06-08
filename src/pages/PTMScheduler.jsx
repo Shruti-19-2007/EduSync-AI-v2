@@ -18,7 +18,9 @@ export default function PTMScheduler() {
     try {
       await addDoc(collection(db, "ptmMeetings"), {
         parentName,
+        student,
         date,
+        meetingLink,
         time,
       });
 
@@ -88,7 +90,11 @@ export default function PTMScheduler() {
 
             <th style={styles.th}>Parent Name</th>
 
+            <th style={styles.th}>Student Name</th>
+
             <th style={styles.th}>Date</th>
+
+            <th style={styles.th}>Meeting Link</th>
 
             <th style={styles.th}>Time</th>
           </tr>
@@ -101,7 +107,11 @@ export default function PTMScheduler() {
 
               <td style={styles.td}>{meeting.parentName}</td>
 
+              <td style={styles.td}>{meeting.student}</td>
+
               <td style={styles.td}>{meeting.date}</td>
+
+              <td style={styles.td}>{meeting.meetingLink}</td>
 
               <td style={styles.td}>{meeting.time}</td>
             </tr>
