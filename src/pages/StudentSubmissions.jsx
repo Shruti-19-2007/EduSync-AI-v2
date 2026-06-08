@@ -1,32 +1,45 @@
 import { useEffect, useState } from "react";
 import { db } from "../firebase";
-import { collection, getDocs } from "firebase/firestore";
+
+import { collection, getDocs, doc, updateDoc } from "firebase/firestore";
 
 export default function StudentSubmissions() {
-  console.log("Student Submissions Loaded");
-
   const [submissions, setSubmissions] = useState([]);
+  const [feedbacks, setFeedbacks] = useState({});
+
+  const fetchSubmissions = async () => {
+    try {
+      const snapshot = await getDocs(collection(db, "submissions"));
+
+      const data = snapshot.docs.map((doc) => ({
+        id: doc.id,
+        ...doc.data(),
+      }));
+
+      setSubmissions(data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   useEffect(() => {
-    const fetchSubmissions = async () => {
-      try {
-        const snapshot = await getDocs(collection(db, "submissions"));
-
-        const data = snapshot.docs.map((doc) => ({
-          id: doc.id,
-          ...doc.data(),
-        }));
-
-        console.log("Fetched Submissions:", data);
-
-        setSubmissions(data);
-      } catch (error) {
-        console.log(error);
-      }
-    };
-
     fetchSubmissions();
   }, []);
+
+  const saveFeedback = async (id) => {
+    try {
+      await updateDoc(doc(db, "submissions", id), {
+        feedback: feedbacks[id] || "",
+        status: "Reviewed",
+      });
+
+      alert("Feedback Saved");
+
+      fetchSubmissions();
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   return (
     <div style={styles.container}>
@@ -35,11 +48,12 @@ export default function StudentSubmissions() {
       <table style={styles.table}>
         <thead>
           <tr>
-            <th style={styles.th}>Student Name</th>
+            <th style={styles.th}>Student</th>
             <th style={styles.th}>Homework</th>
-            <th style={styles.th}>Submission Date</th>
+            <th style={styles.th}>Date</th>
             <th style={styles.th}>Status</th>
             <th style={styles.th}>File</th>
+            <th style={styles.th}>Feedback</th>
           </tr>
         </thead>
 
@@ -48,16 +62,33 @@ export default function StudentSubmissions() {
             <tr key={submission.id}>
               <td style={styles.td}>{submission.studentName}</td>
 
-              <td style={styles.td}>{submission.homeworkId}</td>
+              <td style={styles.td}>{submission.homeworkTitle}</td>
 
-              <td style={styles.td}>{submission.date}</td>
+              <td style={styles.td}>{submission.submittedAt}</td>
 
-              <td style={styles.td}>Submitted</td>
+              <td style={styles.td}>{submission.status}</td>
 
               <td style={styles.td}>
                 <a href={submission.fileUrl} target="_blank" rel="noreferrer">
-                  View File
+                  Open File
                 </a>
+              </td>
+
+              <td style={styles.td}>
+                <input
+                  placeholder="Teacher Feedback"
+                  value={feedbacks[submission.id] || submission.feedback || ""}
+                  onChange={(e) =>
+                    setFeedbacks({
+                      ...feedbacks,
+                      [submission.id]: e.target.value,
+                    })
+                  }
+                />
+
+                <button onClick={() => saveFeedback(submission.id)}>
+                  Save
+                </button>
               </td>
             </tr>
           ))}
@@ -75,18 +106,16 @@ const styles = {
   table: {
     width: "100%",
     borderCollapse: "collapse",
-    marginTop: "20px",
   },
 
   th: {
-    border: "1px solid #ccc",
-    padding: "12px",
-    backgroundColor: "#1565c0",
+    background: "#1565c0",
     color: "white",
+    padding: "12px",
   },
 
   td: {
-    border: "1px solid #ccc",
-    padding: "12px",
+    border: "1px solid #ddd",
+    padding: "10px",
   },
 };

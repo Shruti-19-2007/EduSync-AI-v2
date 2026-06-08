@@ -1,14 +1,14 @@
 await addDoc(collection(db, "submissions"), {
   studentName: "Rahul Sharma",
-  homeworkId: hw.id,
-  fileUrl: downloadURL,
-  submittedAt: new Date().toLocaleString(),
-});
 
-await addDoc(collection(db, "submissions"), {
-  studentName: "Rahul Sharma",
-  homeworkId: hw.id,
+  homeworkTitle: homeworks.find((hw) => hw.id === homeworkId)?.title,
+
+  homeworkId,
+
   fileUrl: downloadURL,
+
+  status: "Submitted",
+
   submittedAt: new Date().toLocaleString(),
 });
 

@@ -37,11 +37,21 @@ export default function HomeworkPage() {
 
       const downloadURL = await getDownloadURL(fileRef);
 
+      const homeworkTitle =
+        homeworks.find((hw) => hw.id === homeworkId)?.title || "";
+
       await addDoc(collection(db, "submissions"), {
         studentName: "Rahul Sharma",
+
+        homeworkTitle,
+
         homeworkId,
+
         fileUrl: downloadURL,
-        date: new Date().toLocaleDateString(),
+
+        status: "Submitted",
+
+        submittedAt: new Date().toLocaleString(),
       });
 
       alert("Homework Submitted");

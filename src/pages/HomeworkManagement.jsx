@@ -10,6 +10,11 @@ export default function HomeworkManagement() {
   const [deadline, setDeadline] = useState("");
 
   const createHomework = async () => {
+    if (!title || !subject || !task || !deadline) {
+      alert("Fill all fields");
+      return;
+    }
+
     try {
       await addDoc(collection(db, "homework"), {
         title,
@@ -31,46 +36,65 @@ export default function HomeworkManagement() {
   };
 
   return (
-    <div style={{ padding: "30px" }}>
-      <h1>Homework Management</h1>
+    <div style={styles.container}>
+      <h1>Create Homework</h1>
 
       <input
-        placeholder="Title"
+        placeholder="Homework Title"
         value={title}
         onChange={(e) => setTitle(e.target.value)}
+        style={styles.input}
       />
-
-      <br />
-      <br />
 
       <input
         placeholder="Subject"
         value={subject}
         onChange={(e) => setSubject(e.target.value)}
+        style={styles.input}
       />
-
-      <br />
-      <br />
 
       <textarea
-        placeholder="Task"
+        placeholder="Task Description"
         value={task}
         onChange={(e) => setTask(e.target.value)}
+        style={styles.textarea}
       />
-
-      <br />
-      <br />
 
       <input
         type="date"
         value={deadline}
         onChange={(e) => setDeadline(e.target.value)}
+        style={styles.input}
       />
 
-      <br />
-      <br />
-
-      <button onClick={createHomework}>Create Homework</button>
+      <button onClick={createHomework} style={styles.button}>
+        Create Homework
+      </button>
     </div>
   );
 }
+
+const styles = {
+  container: {
+    padding: "30px",
+  },
+
+  input: {
+    width: "100%",
+    padding: "12px",
+    marginBottom: "15px",
+  },
+
+  textarea: {
+    width: "100%",
+    height: "120px",
+    marginBottom: "15px",
+  },
+
+  button: {
+    padding: "12px 20px",
+    backgroundColor: "#1565c0",
+    color: "white",
+    border: "none",
+  },
+};
