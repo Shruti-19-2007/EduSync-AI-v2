@@ -10,25 +10,34 @@ export default function PTMScheduler() {
 
   const [time, setTime] = useState("");
 
+  const [student, setStudent] = useState("");
+
+  const [meetingLink, setMeetingLink] = useState("");
+
   const [meetings, setMeetings] = useState([]);
 
   const bookMeeting = async () => {
-    if (!parentName || !date || !time) return;
+    if (!parentName || !student || !date || !time || !meetingLink) {
+      alert("Please fill all fields");
+      return;
+    }
 
     try {
       await addDoc(collection(db, "ptmMeetings"), {
-        parentName,
+        parent: parentName,
         student,
         date,
-        meetingLink,
         time,
+        meetingLink,
       });
 
       fetchMeetings();
 
       setParentName("");
+      setStudent("");
       setDate("");
       setTime("");
+      setMeetingLink("");
     } catch (error) {
       console.log(error);
     }
@@ -119,7 +128,7 @@ export default function PTMScheduler() {
             <tr key={meeting.id}>
               <td style={styles.td}>{meeting.id}</td>
 
-              <td style={styles.td}>{meeting.parentName}</td>
+              <td style={styles.td}>{meeting.parent}</td>
 
               <td style={styles.td}>{meeting.student}</td>
 
