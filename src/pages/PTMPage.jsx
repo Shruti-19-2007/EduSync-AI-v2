@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-
 import { db } from "../firebase";
 
 import { collection, getDocs } from "firebase/firestore";
@@ -12,48 +11,86 @@ export default function PTMPage() {
   }, []);
 
   const fetchMeetings = async () => {
-    const snapshot = await getDocs(collection(db, "ptmMeetings"));
+    try {
+      const snapshot = await getDocs(collection(db, "ptmMeetings"));
 
-    const data = snapshot.docs.map((doc) => ({
-      id: doc.id,
-      ...doc.data(),
-    }));
+      const data = snapshot.docs.map((doc) => ({
+        id: doc.id,
+        ...doc.data(),
+      }));
 
-    setMeetings(data);
+      setMeetings(data);
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   return (
-    <div style={{ padding: "30px" }}>
-      <h1>PTM Schedule</h1>
+    <div style={styles.container}>
+      <h1 style={styles.heading}>Parent Teacher Meetings</h1>
 
-      <table border="1" cellPadding="10">
-        <thead>
-          <tr>
-            <th>Teacher</th>
-            <th>Date</th>
-            <th>Time</th>
-            <th>Meeting</th>
-          </tr>
-        </thead>
+      {meetings.length === 0 ? (
+        <p>No PTM Scheduled</p>
+      ) : (
+        meetings.map((meeting) => (
+          <div key={meeting.id} style={styles.card}>
+            <h3>{meeting.student}</h3>
 
-        <tbody>
-          {meetings.map((meeting) => (
-            <tr key={meeting.id}>
-              <td>{meeting.teacherName}</td>
+            <p>
+              <strong>Parent:</strong> {meeting.parent}
+            </p>
 
-              <td>{meeting.date}</td>
+            <p>
+              <strong>Date:</strong> {meeting.date}
+            </p>
 
-              <td>{meeting.time}</td>
+            <p>
+              <strong>Time:</strong> {meeting.time}
+            </p>
 
-              <td>
-                <a href={meeting.meetingLink} target="_blank" rel="noreferrer">
-                  Join
-                </a>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+            <a
+              href={meeting.meetingLink}
+              target="_blank"
+              rel="noreferrer"
+              style={styles.link}
+            >
+              Join PTM Meeting
+            </a>
+          </div>
+        ))
+      )}
     </div>
   );
 }
+
+const styles = {
+  container: {
+    padding: "30px",
+    backgroundColor: "#f4f7fc",
+    minHeight: "100vh",
+  },
+
+  heading: {
+    color: "#1565c0",
+    marginBottom: "25px",
+  },
+
+  card: {
+    backgroundColor: "white",
+    padding: "20px",
+    borderRadius: "12px",
+    marginBottom: "20px",
+    boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
+  },
+
+  link: {
+    display: "inline-block",
+    marginTop: "12px",
+    textDecoration: "none",
+    backgroundColor: "#1565c0",
+    color: "white",
+    padding: "10px 15px",
+    borderRadius: "8px",
+    fontWeight: "bold",
+  },
+};

@@ -77,6 +77,20 @@ export default function PTMScheduler() {
           style={styles.input}
         />
 
+        <input
+          placeholder="Student Name"
+          value={student}
+          onChange={(e) => setStudent(e.target.value)}
+          style={styles.input}
+        />
+
+        <input
+          placeholder="Google Meet Link"
+          value={meetingLink}
+          onChange={(e) => setMeetingLink(e.target.value)}
+          style={styles.input}
+        />
+
         <button style={styles.button} onClick={bookMeeting}>
           Book PTM
         </button>
