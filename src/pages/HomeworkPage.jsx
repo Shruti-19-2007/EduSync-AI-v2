@@ -1,62 +1,52 @@
 import { useEffect, useState } from "react";
-
-import { db, storage } from "../firebase";
-
+import { db } from "../firebase";
 import { collection, getDocs, addDoc } from "firebase/firestore";
 
-import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 export default function HomeworkPage() {
   const [homeworks, setHomeworks] = useState([]);
-  const [selectedFile, setSelectedFile] = useState(null);
+  const [answers, setAnswers] = useState({});
 
   useEffect(() => {
-    const fetchHomework = async () => {
-      const snapshot = await getDocs(collection(db, "homework"));
-
-      const data = snapshot.docs.map((doc) => ({
-        id: doc.id,
-        ...doc.data(),
-      }));
-
-      setHomeworks(data);
-    };
-
     fetchHomework();
   }, []);
 
-  const uploadHomework = async (homeworkId) => {
-    if (!selectedFile) {
-      alert("Select File");
+  const fetchHomework = async () => {
+    const snapshot = await getDocs(collection(db, "homework"));
+
+    const data = snapshot.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data(),
+    }));
+
+    setHomeworks(data);
+  };
+
+  const submitHomework = async (hw) => {
+    if (!answers[hw.id]) {
+      alert("Please write your answer");
       return;
     }
 
     try {
-      const fileRef = ref(storage, `submissions/${selectedFile.name}`);
-
-      await uploadBytes(fileRef, selectedFile);
-
-      const downloadURL = await getDownloadURL(fileRef);
-
-      const homeworkTitle =
-        homeworks.find((hw) => hw.id === homeworkId)?.title || "";
-
       await addDoc(collection(db, "submissions"), {
         studentName: "Rahul Sharma",
-
-        homeworkTitle,
-
-        homeworkId,
-
-        fileUrl: downloadURL,
-
-        status: "Submitted",
-
+        homeworkTitle: hw.title,
+        homeworkId: hw.id,
+        submissionText: answers[hw.id],
         submittedAt: new Date().toLocaleString(),
+        status: "Submitted",
+        feedback: "",
       });
 
-      alert("Homework Submitted");
+      alert("Homework Submitted Successfully");
+
+      setAnswers({
+        ...answers,
+        [hw.id]: "",
+      });
     } catch (error) {
       console.log(error);
+      alert("Submission Failed");
     }
   };
 
@@ -66,7 +56,7 @@ export default function HomeworkPage() {
 
       {homeworks.map((hw) => (
         <div key={hw.id} style={styles.card}>
-          <h2 style={styles.title}>{hw.title}</h2>
+          <h2>{hw.title}</h2>
 
           <p>
             <strong>Subject:</strong> {hw.subject}
@@ -80,13 +70,19 @@ export default function HomeworkPage() {
             <strong>Deadline:</strong> {hw.deadline}
           </p>
 
-          <input
-            type="file"
-            onChange={(e) => setSelectedFile(e.target.files[0])}
-            style={styles.fileInput}
+          <textarea
+            placeholder="Write your homework answer here..."
+            value={answers[hw.id] || ""}
+            onChange={(e) =>
+              setAnswers({
+                ...answers,
+                [hw.id]: e.target.value,
+              })
+            }
+            style={styles.textarea}
           />
 
-          <button style={styles.button} onClick={() => uploadHomework(hw.id)}>
+          <button style={styles.button} onClick={() => submitHomework(hw)}>
             Submit Homework
           </button>
         </div>
@@ -115,22 +111,22 @@ const styles = {
     boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
   },
 
-  title: {
-    color: "#1565c0",
-    marginBottom: "10px",
-  },
-
-  fileInput: {
+  textarea: {
+    width: "100%",
+    minHeight: "120px",
     marginTop: "15px",
-    marginRight: "15px",
+    padding: "12px",
+    borderRadius: "8px",
+    border: "1px solid #ccc",
   },
 
   button: {
+    marginTop: "15px",
     backgroundColor: "#1565c0",
     color: "white",
     border: "none",
-    padding: "10px 20px",
-    borderRadius: "6px",
+    padding: "12px 20px",
+    borderRadius: "8px",
     cursor: "pointer",
     fontWeight: "bold",
   },
