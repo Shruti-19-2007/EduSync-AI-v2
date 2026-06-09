@@ -30,11 +30,17 @@ export default function HomeworkPage() {
     try {
       await addDoc(collection(db, "submissions"), {
         studentName: "Rahul Sharma",
-        homeworkTitle: hw.title,
-        homeworkId: hw.id,
-        submissionText: answers[hw.id],
-        submittedAt: new Date().toLocaleString(),
+
+        homeworkTitle: homeworks.find((hw) => hw.id === homeworkId)?.title,
+
+        homeworkId,
+
+        fileUrl: downloadURL,
+
         status: "Submitted",
+
+        submittedAt: new Date().toLocaleString(),
+
         feedback: "",
       });
 

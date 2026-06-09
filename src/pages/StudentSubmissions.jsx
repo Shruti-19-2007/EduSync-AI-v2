@@ -12,23 +12,29 @@ export default function StudentSubmissions() {
   }, []);
 
   const fetchSubmissions = async () => {
-    const snapshot = await getDocs(collection(db, "submissions"));
+    try {
+      const snapshot = await getDocs(collection(db, "submissions"));
 
-    const data = snapshot.docs.map((docItem) => ({
-      id: docItem.id,
-      ...docItem.data(),
-    }));
+      const data = snapshot.docs.map((doc) => ({
+        id: doc.id,
+        ...doc.data(),
+      }));
 
-    setSubmissions(data);
+      setSubmissions(data);
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   const saveFeedback = async (submissionId) => {
     try {
       await updateDoc(doc(db, "submissions", submissionId), {
         feedback: feedbacks[submissionId] || "",
+        reviewed: true,
       });
 
       alert("Feedback Saved");
+
       fetchSubmissions();
     } catch (error) {
       console.log(error);
@@ -39,54 +45,63 @@ export default function StudentSubmissions() {
     <div style={styles.container}>
       <h1>Student Submissions</h1>
 
-      {submissions.map((submission) => (
-        <div key={submission.id} style={styles.card}>
-          <h3>{submission.homeworkTitle}</h3>
+      <table style={styles.table}>
+        <thead>
+          <tr>
+            <th style={styles.th}>Student</th>
+            <th style={styles.th}>Homework</th>
+            <th style={styles.th}>Submitted On</th>
+            <th style={styles.th}>Status</th>
+            <th style={styles.th}>File</th>
+            <th style={styles.th}>Feedback</th>
+            <th style={styles.th}>Action</th>
+          </tr>
+        </thead>
 
-          <p>
-            <strong>Student:</strong> {submission.studentName}
-          </p>
+        <tbody>
+          {submissions.map((submission) => (
+            <tr key={submission.id}>
+              <td style={styles.td}>{submission.studentName}</td>
 
-          <p>
-            <strong>Submitted:</strong> {submission.submittedAt}
-          </p>
+              <td style={styles.td}>{submission.homeworkTitle}</td>
 
-          <p>
-            <strong>Status:</strong> {submission.status}
-          </p>
+              <td style={styles.td}>{submission.submittedAt}</td>
 
-          <p>
-            <strong>Answer:</strong>
-          </p>
+              <td style={styles.td}>{submission.status}</td>
 
-          <div style={styles.answerBox}>{submission.submissionText}</div>
+              <td style={styles.td}>
+                <a href={submission.fileUrl} target="_blank" rel="noreferrer">
+                  View File
+                </a>
+              </td>
 
-          <textarea
-            placeholder="Teacher Feedback"
-            value={feedbacks[submission.id] || ""}
-            onChange={(e) =>
-              setFeedbacks({
-                ...feedbacks,
-                [submission.id]: e.target.value,
-              })
-            }
-            style={styles.textarea}
-          />
+              <td style={styles.td}>
+                <input
+                  type="text"
+                  placeholder="Enter Feedback"
+                  value={feedbacks[submission.id] ?? submission.feedback ?? ""}
+                  onChange={(e) =>
+                    setFeedbacks({
+                      ...feedbacks,
+                      [submission.id]: e.target.value,
+                    })
+                  }
+                  style={styles.input}
+                />
+              </td>
 
-          <button
-            style={styles.button}
-            onClick={() => saveFeedback(submission.id)}
-          >
-            Save Feedback
-          </button>
-
-          {submission.feedback && (
-            <p>
-              <strong>Saved Feedback:</strong> {submission.feedback}
-            </p>
-          )}
-        </div>
-      ))}
+              <td style={styles.td}>
+                <button
+                  style={styles.button}
+                  onClick={() => saveFeedback(submission.id)}
+                >
+                  Save
+                </button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }
@@ -96,35 +111,35 @@ const styles = {
     padding: "30px",
   },
 
-  card: {
-    backgroundColor: "white",
-    padding: "20px",
-    marginBottom: "20px",
-    borderRadius: "10px",
-    boxShadow: "0 3px 10px rgba(0,0,0,0.1)",
-  },
-
-  answerBox: {
-    backgroundColor: "#f5f5f5",
-    padding: "12px",
-    marginTop: "10px",
-    marginBottom: "15px",
-    borderRadius: "8px",
-  },
-
-  textarea: {
+  table: {
     width: "100%",
-    minHeight: "100px",
-    padding: "10px",
+    borderCollapse: "collapse",
+    marginTop: "20px",
+  },
+
+  th: {
+    backgroundColor: "#1565c0",
+    color: "white",
+    padding: "12px",
+    border: "1px solid #ccc",
+  },
+
+  td: {
+    padding: "12px",
+    border: "1px solid #ccc",
+  },
+
+  input: {
+    width: "180px",
+    padding: "8px",
   },
 
   button: {
-    marginTop: "10px",
     backgroundColor: "#1565c0",
     color: "white",
     border: "none",
-    padding: "10px 15px",
-    borderRadius: "6px",
+    padding: "8px 12px",
     cursor: "pointer",
+    borderRadius: "5px",
   },
 };

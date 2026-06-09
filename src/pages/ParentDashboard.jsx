@@ -1,107 +1,109 @@
-import AttendanceChart from "../components/AttendanceChart";
-import NotificationForm from "../components/NotificationForm";
+import { useEffect, useState } from "react";
+
+import { db } from "../firebase";
+
+import { collection, getDocs } from "firebase/firestore";
 
 export default function ParentDashboard() {
-  const student = {
-    name: "Rahul Sharma",
-    rollNo: "101",
-    class: "TE Computer",
-    attendance: 92,
-    presentDays: 46,
-    absentDays: 4,
-    parentName: "Mr. Sharma",
-    contact: "9876543210",
+  const [submissions, setSubmissions] = useState([]);
+  const [meetings, setMeetings] = useState([]);
+
+  useEffect(() => {
+    fetchSubmissions();
+    fetchMeetings();
+  }, []);
+
+  const fetchSubmissions = async () => {
+    const snapshot = await getDocs(collection(db, "submissions"));
+
+    const data = snapshot.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data(),
+    }));
+
+    setSubmissions(data);
+  };
+
+  const fetchMeetings = async () => {
+    const snapshot = await getDocs(collection(db, "ptmMeetings"));
+
+    const data = snapshot.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data(),
+    }));
+
+    setMeetings(data);
   };
 
   return (
     <div style={styles.container}>
       <h1>Parent Dashboard</h1>
 
-      {/* Student Information */}
-      <div style={styles.profileCard}>
-        <h2>{student.name}</h2>
+      <div style={styles.card}>
+        <h2>Student Information</h2>
 
         <p>
-          <strong>Roll No:</strong> {student.rollNo}
+          <strong>Name:</strong> Rahul Sharma
         </p>
 
         <p>
-          <strong>Class:</strong> {student.class}
-        </p>
-
-        <p>
-          <strong>Parent:</strong> {student.parentName}
-        </p>
-
-        <p>
-          <strong>Contact:</strong> {student.contact}
+          <strong>Attendance:</strong> 92%
         </p>
       </div>
 
-      {/* Attendance Summary */}
-      <div style={styles.cardContainer}>
-        <div style={styles.card}>
-          <h3>Attendance %</h3>
-          <p>{student.attendance}%</p>
-        </div>
+      <div style={styles.card}>
+        <h2>Homework Status</h2>
 
-        <div style={styles.card}>
-          <h3>Present Days</h3>
-          <p>{student.presentDays}</p>
-        </div>
+        {submissions.length === 0 ? (
+          <p>No Homework Submitted</p>
+        ) : (
+          submissions.map((submission) => (
+            <div key={submission.id}>
+              <p>
+                <strong>{submission.homeworkTitle}</strong>
+              </p>
 
-        <div style={styles.card}>
-          <h3>Absent Days</h3>
-          <p>{student.absentDays}</p>
-        </div>
+              <p>Status: {submission.status}</p>
+
+              <hr />
+            </div>
+          ))
+        )}
       </div>
 
-      {/* Attendance Chart */}
-      <AttendanceChart
-        present={student.presentDays}
-        absent={student.absentDays}
-      />
+      <div style={styles.card}>
+        <h2>Upcoming PTM</h2>
 
-      {/* Recent Attendance */}
-      <div style={styles.historyCard}>
-        <h2>Recent Attendance</h2>
+        {meetings.length === 0 ? (
+          <p>No PTM Scheduled</p>
+        ) : (
+          meetings.map((meeting) => (
+            <div key={meeting.id}>
+              <p>
+                <strong>Parent:</strong> {meeting.parent}
+              </p>
 
-        <table style={styles.table}>
-          <thead>
-            <tr>
-              <th style={styles.th}>Date</th>
-              <th style={styles.th}>Status</th>
-            </tr>
-          </thead>
+              <p>
+                <strong>Student:</strong> {meeting.student}
+              </p>
 
-          <tbody>
-            <tr>
-              <td style={styles.td}>31-05-2026</td>
-              <td style={styles.td}>Present</td>
-            </tr>
+              <p>
+                <strong>Date:</strong> {meeting.date}
+              </p>
 
-            <tr>
-              <td style={styles.td}>30-05-2026</td>
-              <td style={styles.td}>Absent</td>
-            </tr>
+              <p>
+                <strong>Time:</strong> {meeting.time}
+              </p>
 
-            <tr>
-              <td style={styles.td}>29-05-2026</td>
-              <td style={styles.td}>Present</td>
-            </tr>
-          </tbody>
-        </table>
+              <a href={meeting.meetingLink} target="_blank" rel="noreferrer">
+                <button style={styles.button}>Join Meeting</button>
+              </a>
+
+              <hr />
+            </div>
+          ))
+        )}
       </div>
-
-      {/* Teacher Message */}
-      <div style={styles.noticeCard}>
-        <h2>Teacher Notice</h2>
-        <p>
-          Rahul has maintained good attendance this month. Keep encouraging
-          regular attendance.
-        </p>
-      </div>
-      <NotificationForm />
     </div>
   );
 }
@@ -109,70 +111,24 @@ export default function ParentDashboard() {
 const styles = {
   container: {
     padding: "30px",
-  },
-
-  profileCard: {
-    backgroundColor: "white",
-    padding: "20px",
-    borderRadius: "10px",
-    boxShadow: "0 0 10px rgba(0,0,0,0.1)",
-    marginBottom: "20px",
-  },
-
-  cardContainer: {
-    display: "grid",
-    gridTemplateColumns: "repeat(3, 1fr)",
-    gap: "20px",
-    marginBottom: "30px",
+    backgroundColor: "#f4f7fc",
+    minHeight: "100vh",
   },
 
   card: {
-    backgroundColor: "#1565c0",
-    color: "white",
+    backgroundColor: "white",
     padding: "20px",
-    borderRadius: "10px",
-    textAlign: "center",
-  },
-
-  historyCard: {
-    marginTop: "30px",
-  },
-
-  noticeCard: {
-    marginTop: "30px",
-    padding: "20px",
-    backgroundColor: "#fff3cd",
-    borderRadius: "10px",
-  },
-
-  table: {
-    width: "100%",
-    borderCollapse: "collapse",
-    marginTop: "15px",
-  },
-
-  th: {
-    border: "1px solid #ccc",
-    padding: "12px",
-    backgroundColor: "#1565c0",
-    color: "white",
-  },
-
-  td: {
-    border: "1px solid #ccc",
-    padding: "12px",
-  },
-
-  logoContainer: {
-    display: "flex",
-    alignItems: "center",
-    gap: "15px",
     marginBottom: "20px",
+    borderRadius: "10px",
+    boxShadow: "0 2px 10px rgba(0,0,0,0.1)",
   },
 
-  logo: {
-    width: "80px",
-    height: "80px",
-    objectFit: "contain",
+  button: {
+    backgroundColor: "#1565c0",
+    color: "white",
+    border: "none",
+    padding: "10px 15px",
+    borderRadius: "5px",
+    cursor: "pointer",
   },
 };
