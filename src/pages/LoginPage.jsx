@@ -6,7 +6,7 @@ import { signInWithEmailAndPassword } from "firebase/auth";
 
 import { collection, getDocs } from "firebase/firestore";
 
-export default function LoginPage({ setPage, setRole }) {
+export default function LoginPage({ setPage, setRole, setUserData }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -21,8 +21,7 @@ export default function LoginPage({ setPage, setRole }) {
 
       const loggedInEmail = userCredential.user.email;
 
-      const snapshot = await getDocs(collection(db, "email"));
-
+      const snapshot = await getDocs(collection(db, "users"));
       let role = "";
 
       snapshot.forEach((doc) => {
@@ -35,6 +34,11 @@ export default function LoginPage({ setPage, setRole }) {
           loggedInEmail?.trim().toLowerCase()
         ) {
           role = data.role;
+
+          setUserData({
+            id: doc.id,
+            ...data,
+          });
         }
       });
 

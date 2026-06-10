@@ -18,6 +18,7 @@ import StudentSubmissions from "./pages/StudentSubmissions";
 export default function App() {
   const [page, setPage] = useState("login");
   const [role, setRole] = useState("");
+  const [userData, setUserData] = useState(null);
 
   console.log("Current Page:", page);
   console.log("Current Role:", role);
