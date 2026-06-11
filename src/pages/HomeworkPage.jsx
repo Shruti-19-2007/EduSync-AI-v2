@@ -13,12 +13,16 @@ export default function HomeworkPage() {
   const fetchHomework = async () => {
     const snapshot = await getDocs(collection(db, "homework"));
 
-    const data = snapshot.docs.map((doc) => ({
-      id: doc.id,
-      ...doc.data(),
-    }));
+const data = snapshot.docs
+  .map((doc) => ({
+    id: doc.id,
+    ...doc.data(),
+  }))
+  .filter(
+    (hw) => hw.class === userData.class
+  );
 
-    setHomeworks(data);
+setHomeworks(data);
   };
 
   const submitHomework = async (hw) => {

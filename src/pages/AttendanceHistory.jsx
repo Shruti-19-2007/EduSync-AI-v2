@@ -6,6 +6,13 @@ export default function AttendanceHistory() {
   const [records, setRecords] = useState([]);
 
   useEffect(() => {
+
+    const filteredData = data.filter(
+      (record) =>
+        record.studentId === userData.studentId
+    );
+    
+    setAttendance(filteredData);
     const fetchAttendance = async () => {
       const snapshot = await getDocs(collection(db, "attendance"));
 

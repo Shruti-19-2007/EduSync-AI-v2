@@ -42,19 +42,19 @@ export default function App() {
 
         {page === "parent" && <ParentDashboard userData={userData} />}
 
-        {page === "reports" && <ReportsPage />}
+        {page === "reports" && <ReportsPage userData={userData} />}
 
         {page === "homework" && <HomeworkPage userData={userData} />}
 
-        {page === "history" && <AttendanceHistory />}
+        {page === "history" && <AttendanceHistory userData={userData} />}
 
-        {page === "ptm" && <PTMPage />}
+        {page === "ptm" && <PTMPage userData={userData} />}
 
-        {page === "ptmscheduler" && <PTMScheduler />}
+        {page === "ptmscheduler" && <PTMScheduler userData={userData} />}
 
-        {page === "notifications" && <NotificationsPage />}
+        {page === "notifications" && <NotificationsPage userData={userData} />}
 
-        {page === "homeworkmanagement" && <HomeworkManagement />}
+        {page === "homeworkmanagement" && <HomeworkManagement userData={userData} />}
 
         {page === "submissions" && <StudentSubmissions userData={userData} />}
       </div>

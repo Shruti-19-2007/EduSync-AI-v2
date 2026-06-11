@@ -1,9 +1,10 @@
 await addDoc(collection(db, "submissions"), {
-  studentName: "Rahul Sharma",
-
-  homeworkTitle: homeworks.find((hw) => hw.id === homeworkId)?.title,
+  studentName: userData.name,
+  studentId: userData.studentId,
+  class: userData.class,
 
   homeworkId,
+  homeworkTitle: homework.title,
 
   fileUrl: downloadURL,
 

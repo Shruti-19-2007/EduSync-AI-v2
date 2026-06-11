@@ -23,6 +23,13 @@ export default function PTMPage() {
     } catch (error) {
       console.log(error);
     }
+
+    const filteredMeetings = data.filter(
+      (meeting) =>
+        meeting.studentId === userData.studentId
+    );
+    
+    setMeetings(filteredMeetings);
   };
 
   return (

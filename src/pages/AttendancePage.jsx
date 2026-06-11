@@ -10,33 +10,10 @@ import { useState } from "react";
 
 import { useEffect } from "react";
 
-export default function AttendancePage() {
-  console.log("Teacher Dashboard Loaded");
-  const [students, setStudents] = useState([
-    {
-      id: 1,
-      name: "Rahul Sharma",
-      status: "Present",
-    },
+export default function AttendancePage({ userData }) {
+  console.log("Logged Teacher", userData);
 
-    {
-      id: 2,
-      name: "Priya Patel",
-      status: "Absent",
-    },
-
-    {
-      id: 3,
-      name: "Aman Verma",
-      status: "Present",
-    },
-
-    {
-      id: 4,
-      name: "Sneha Joshi",
-      status: "Present",
-    },
-  ]);
+  const [students, setStudents] = useState([]);
 
   const [newStudent, setNewStudent] = useState("");
 
@@ -52,7 +29,6 @@ export default function AttendancePage() {
       if (student.id === id) {
         return {
           ...student,
-
           status: student.status === "Present" ? "Absent" : "Present",
         };
       }
@@ -137,10 +113,10 @@ export default function AttendancePage() {
     const fetchStudents = async () => {
       const querySnapshot = await getDocs(collection(db, "students"));
 
-      const studentData = querySnapshot.docs.map((doc, index) => ({
-        id: index + 1,
-
+      const studentData = querySnapshot.docs.map((doc) => ({
+        id: doc.id,
         ...doc.data(),
+        status: doc.data().status || "Present",
       }));
 
       setStudents(studentData);
@@ -217,11 +193,13 @@ export default function AttendancePage() {
         <tbody>
           {students
             .filter((student) =>
-              student.name.toLowerCase().includes(searchTerm.toLowerCase())
+              (student.name || "")
+                .toLowerCase()
+                .includes(searchTerm.toLowerCase())
             )
             .map((student) => (
               <tr key={student.id}>
-                <td style={styles.td}>{student.id}</td>
+                <td style={styles.td}>{student.studentId}</td>
 
                 <td style={styles.td}>
                   {editingId === student.id ? (

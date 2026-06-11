@@ -1,18 +1,27 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import AttendanceChart from "../components/AttendanceChart";
 import NotificationForm from "../components/NotificationForm";
 
-
-export default function StudentDashboard() {
+export default function StudentDashboard({ userData }) {
   console.log("Student Dashboard Loaded");
-  const [student] = useState({
-    name: "Rahul Sharma",
-    rollNo: "101",
-    class: "TE Computer",
-    attendance: 92,
-    presentDays: 46,
-    absentDays: 4,
-  });
+  const [student, setStudent] = useState(null);
+
+  useEffect(() => {
+    if (userData) {
+      setStudent({
+        name: userData.name,
+        class: userData.class,
+        studentId: userData.studentId,
+        attendance: 92,
+        presentDays: 46,
+        absentDays: 4,
+      });
+    }
+  }, [userData]);
+
+  if (!student) {
+    return <h2>Loading...</h2>;
+  }
 
   return (
     <div style={styles.container}>
@@ -48,7 +57,7 @@ export default function StudentDashboard() {
         <h2>{student.name}</h2>
 
         <p>
-          <strong>Roll No:</strong> {student.rollNo}
+          <strong>Student ID:</strong> {student.studentId}
         </p>
 
         <p>
