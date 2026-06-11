@@ -19,43 +19,63 @@ export default function LoginPage({ setPage, setRole, setUserData }) {
         password
       );
 
-      const loggedInEmail = userCredential.user.email;
+      const loggedInEmail = userCredential.user.email.trim().toLowerCase();
 
-      const snapshot = await getDocs(collection(db, "users"));
-      let role = "";
+      let userFound = null;
 
-      snapshot.forEach((doc) => {
+      // Check USERS collection (Teachers + Parents)
+
+      const usersSnapshot = await getDocs(collection(db, "users"));
+
+      usersSnapshot.forEach((doc) => {
         const data = doc.data();
 
-        console.log("Firestore Record:", data);
-
-        if (
-          data.email?.trim().toLowerCase() ===
-          loggedInEmail?.trim().toLowerCase()
-        ) {
-          role = data.role;
-
-          setUserData({
+        if (data.email?.trim().toLowerCase() === loggedInEmail) {
+          userFound = {
             id: doc.id,
             ...data,
-          });
+          };
         }
       });
 
-      console.log("Logged In Email:", loggedInEmail);
-      console.log("Role Found:", role);
+      // If not found check STUDENTS collection
 
-      if (role === "teacher") {
-        setRole("teacher");
+      if (!userFound) {
+        const studentsSnapshot = await getDocs(collection(db, "students"));
+
+        studentsSnapshot.forEach((doc) => {
+          const data = doc.data();
+
+          if (data.email?.trim().toLowerCase() === loggedInEmail) {
+            userFound = {
+              id: doc.id,
+              ...data,
+            };
+          }
+        });
+      }
+
+      // No matching record
+
+      if (!userFound) {
+        alert("User record not found in Firestore");
+        return;
+      }
+
+      console.log("Logged User:", userFound);
+
+      setUserData(userFound);
+
+      setRole(userFound.role);
+
+      if (userFound.role === "teacher") {
         setPage("attendance");
-      } else if (role === "student") {
-        setRole("student");
+      } else if (userFound.role === "student") {
         setPage("student");
-      } else if (role === "parent") {
-        setRole("parent");
+      } else if (userFound.role === "parent") {
         setPage("parent");
       } else {
-        alert("Role not found");
+        alert("Invalid role");
       }
     } catch (error) {
       console.log(error);
