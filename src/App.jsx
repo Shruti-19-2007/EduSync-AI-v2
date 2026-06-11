@@ -28,17 +28,23 @@ export default function App() {
       {page !== "login" && <Sidebar setPage={setPage} role={role} />}
 
       <div style={{ flex: 1 }}>
-        {page === "login" && <LoginPage setPage={setPage} setRole={setRole} />}
+        {page === "login" && (
+          <LoginPage
+            setPage={setPage}
+            setRole={setRole}
+            setUserData={setUserData}
+          />
+        )}
 
-        {page === "attendance" && <AttendancePage />}
+        {page === "attendance" && <AttendancePage userData={userData} />}
 
-        {page === "student" && <StudentDashboard />}
+        {page === "student" && <StudentDashboard userData={userData} />}
 
-        {page === "parent" && <ParentDashboard />}
+        {page === "parent" && <ParentDashboard userData={userData} />}
 
         {page === "reports" && <ReportsPage />}
 
-        {page === "homework" && <HomeworkPage />}
+        {page === "homework" && <HomeworkPage userData={userData} />}
 
         {page === "history" && <AttendanceHistory />}
 
@@ -50,7 +56,7 @@ export default function App() {
 
         {page === "homeworkmanagement" && <HomeworkManagement />}
 
-        {page === "submissions" && <StudentSubmissions />}
+        {page === "submissions" && <StudentSubmissions userData={userData} />}
       </div>
     </div>
   );
