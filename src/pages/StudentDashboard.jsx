@@ -1,87 +1,82 @@
-import { useEffect, useState } from "react";
 import AttendanceChart from "../components/AttendanceChart";
 import NotificationForm from "../components/NotificationForm";
 
 export default function StudentDashboard({ userData }) {
-  console.log("Student Dashboard Loaded");
-  const [student, setStudent] = useState(null);
+  console.log("Student Dashboard User:", userData);
 
-  useEffect(() => {
-    if (userData) {
-      setStudent({
-        name: userData.name,
-        class: userData.class,
-        studentId: userData.studentId,
-        attendance: 92,
-        presentDays: 46,
-        absentDays: 4,
-      });
-    }
-  }, [userData]);
-
-  if (!student) {
-    return <h2>Loading...</h2>;
+  if (!userData) {
+    return (
+      <div style={{ padding: "30px" }}>
+        <h2>Loading Student Data...</h2>
+      </div>
+    );
   }
 
   return (
     <div style={styles.container}>
-      <h1
-        style={{
-          marginBottom: "30px",
-          color: "#1565c0",
-        }}
-      >
-        Student Dashboard
-      </h1>
+      <h1 style={styles.heading}>Student Dashboard</h1>
 
       {/* Summary Cards */}
       <div style={styles.cardContainer}>
         <div style={styles.card}>
-          <h3>Attendance</h3>
-          <p>{student.attendance}%</p>
+          <h3>Student ID</h3>
+          <p>{userData.studentId}</p>
         </div>
 
         <div style={styles.card}>
-          <h3>Present Days</h3>
-          <p>{student.presentDays}</p>
+          <h3>Class</h3>
+          <p>{userData.class}</p>
         </div>
 
         <div style={styles.card}>
-          <h3>Absent Days</h3>
-          <p>{student.absentDays}</p>
+          <h3>Parent ID</h3>
+          <p>{userData.parentId}</p>
         </div>
       </div>
 
-      {/* Student Profile */}
+      {/* Profile */}
       <div style={styles.profileCard}>
-        <h2>{student.name}</h2>
+        <h2>{userData.name}</h2>
 
         <p>
-          <strong>Student ID:</strong> {student.studentId}
+          <strong>Email:</strong> {userData.email}
         </p>
 
         <p>
-          <strong>Class:</strong> {student.class}
+          <strong>Student ID:</strong> {userData.studentId}
+        </p>
+
+        <p>
+          <strong>Class:</strong> {userData.class}
+        </p>
+
+        <p>
+          <strong>Parent ID:</strong> {userData.parentId}
         </p>
       </div>
 
-      <div style={styles.card}>
-        <h3>Total Homework</h3>
-        <p>12</p>
+      {/* Demo Homework Cards */}
+      <div style={styles.cardContainer}>
+        <div style={styles.card}>
+          <h3>Total Homework</h3>
+          <p>12</p>
+        </div>
+
+        <div style={styles.card}>
+          <h3>Pending Homework</h3>
+          <p>4</p>
+        </div>
+
+        <div style={styles.card}>
+          <h3>Attendance</h3>
+          <p>92%</p>
+        </div>
       </div>
 
-      <div style={styles.card}>
-        <h3>Pending</h3>
-        <p>4</p>
-      </div>
+      {/* Attendance Chart */}
+      <AttendanceChart present={46} absent={4} />
 
-      {/* Attendance Analytics */}
-      <AttendanceChart
-        present={student.presentDays}
-        absent={student.absentDays}
-      />
-
-      {/* Recent Attendance */}
+      {/* Attendance History */}
       <div style={styles.historyCard}>
         <h2>Recent Attendance</h2>
 
@@ -95,6 +90,11 @@ export default function StudentDashboard({ userData }) {
 
           <tbody>
             <tr>
+              <td style={styles.td}>01-06-2026</td>
+              <td style={styles.td}>Present</td>
+            </tr>
+
+            <tr>
               <td style={styles.td}>31-05-2026</td>
               <td style={styles.td}>Present</td>
             </tr>
@@ -103,14 +103,10 @@ export default function StudentDashboard({ userData }) {
               <td style={styles.td}>30-05-2026</td>
               <td style={styles.td}>Absent</td>
             </tr>
-
-            <tr>
-              <td style={styles.td}>29-05-2026</td>
-              <td style={styles.td}>Present</td>
-            </tr>
           </tbody>
         </table>
       </div>
+
       <NotificationForm />
     </div>
   );
@@ -119,34 +115,44 @@ export default function StudentDashboard({ userData }) {
 const styles = {
   container: {
     padding: "30px",
+    backgroundColor: "#f5f7fb",
+    minHeight: "100vh",
+  },
+
+  heading: {
+    color: "#1565c0",
+    marginBottom: "25px",
   },
 
   cardContainer: {
     display: "grid",
     gridTemplateColumns: "repeat(3, 1fr)",
     gap: "20px",
-    marginBottom: "20px",
+    marginBottom: "25px",
   },
 
   card: {
     backgroundColor: "#1565c0",
     color: "white",
-    padding: "25px",
-    borderRadius: "12px",
+    padding: "20px",
+    borderRadius: "10px",
     textAlign: "center",
-    boxShadow: "0 4px 10px rgba(0,0,0,0.1)",
   },
 
   profileCard: {
     backgroundColor: "white",
     padding: "25px",
-    borderRadius: "12px",
+    borderRadius: "10px",
+    marginBottom: "25px",
     boxShadow: "0 2px 10px rgba(0,0,0,0.1)",
-    marginTop: "20px",
   },
 
   historyCard: {
-    marginTop: "30px",
+    backgroundColor: "white",
+    padding: "20px",
+    borderRadius: "10px",
+    marginTop: "20px",
+    boxShadow: "0 2px 10px rgba(0,0,0,0.1)",
   },
 
   table: {
@@ -156,27 +162,14 @@ const styles = {
   },
 
   th: {
-    border: "1px solid #ccc",
-    padding: "12px",
     backgroundColor: "#1565c0",
     color: "white",
+    padding: "12px",
+    border: "1px solid #ddd",
   },
 
   td: {
-    border: "1px solid #ccc",
     padding: "12px",
-  },
-
-  logoContainer: {
-    display: "flex",
-    alignItems: "center",
-    gap: "15px",
-    marginBottom: "20px",
-  },
-
-  logo: {
-    width: "80px",
-    height: "80px",
-    objectFit: "contain",
+    border: "1px solid #ddd",
   },
 };

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { db } from "../firebase";
 import { collection, getDocs, addDoc } from "firebase/firestore";
 
-export default function HomeworkPage() {
+export default function HomeworkPage({ userData }) {
   const [homeworks, setHomeworks] = useState([]);
   const [answers, setAnswers] = useState({});
 
@@ -12,17 +12,16 @@ export default function HomeworkPage() {
 
   const fetchHomework = async () => {
     const snapshot = await getDocs(collection(db, "homework"));
+    console.log("Homework User:", userData);
 
-const data = snapshot.docs
-  .map((doc) => ({
-    id: doc.id,
-    ...doc.data(),
-  }))
-  .filter(
-    (hw) => hw.class === userData.class
-  );
+    const data = snapshot.docs
+      .map((doc) => ({
+        id: doc.id,
+        ...doc.data(),
+      }))
+      .filter((hw) => hw.class === userData.class);
 
-setHomeworks(data);
+    setHomeworks(data);
   };
 
   const submitHomework = async (hw) => {

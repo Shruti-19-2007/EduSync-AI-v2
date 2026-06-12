@@ -4,7 +4,13 @@ import AttendanceChart from "../components/AttendanceChart";
 
 import { db } from "../firebase";
 
-import { collection, addDoc, getDocs } from "firebase/firestore";
+import {
+  collection,
+  addDoc,
+  getDocs,
+  doc,
+  updateDoc,
+} from "firebase/firestore";
 
 import { useState } from "react";
 
@@ -24,7 +30,7 @@ export default function AttendancePage({ userData }) {
   const [editedName, setEditedName] = useState("");
 
   // Toggle Attendance
-  const toggleAttendance = (id) => {
+  const toggleAttendance = async (id) => {
     const updatedStudents = students.map((student) => {
       if (student.id === id) {
         return {
@@ -37,6 +43,18 @@ export default function AttendancePage({ userData }) {
     });
 
     setStudents(updatedStudents);
+
+    const selectedStudent = updatedStudents.find((s) => s.id === id);
+
+    try {
+      await updateDoc(doc(db, "students", id), {
+        status: selectedStudent.status,
+      });
+
+      console.log("Attendance Updated");
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   // Add Student

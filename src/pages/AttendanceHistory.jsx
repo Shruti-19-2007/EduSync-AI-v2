@@ -2,54 +2,140 @@ import { useEffect, useState } from "react";
 import { db } from "../firebase";
 import { collection, getDocs } from "firebase/firestore";
 
-export default function AttendanceHistory() {
+export default function AttendanceHistory({ userData }) {
   const [records, setRecords] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (!userData) return;
 
-    const filteredData = data.filter(
-      (record) =>
-        record.studentId === userData.studentId
-    );
-    
-    setAttendance(filteredData);
-    const fetchAttendance = async () => {
+    fetchAttendance();
+  }, [userData]);
+
+  const fetchAttendance = async () => {
+    try {
       const snapshot = await getDocs(collection(db, "attendance"));
 
-      const data = snapshot.docs.map((doc) => ({
+      const attendanceData = snapshot.docs.map((doc) => ({
         id: doc.id,
         ...doc.data(),
       }));
 
-      setRecords(data);
-    };
+      // If attendance records contain studentId
+      const filteredData = attendanceData.filter(
+        (record) => record.studentId === userData.studentId
+      );
 
-    fetchAttendance();
-  }, []);
+      setRecords(filteredData);
+      setLoading(false);
+    } catch (error) {
+      console.log(error);
+      setLoading(false);
+    }
+  };
+
+  if (!userData) {
+    return <h2 style={{ padding: "30px" }}>Loading User...</h2>;
+  }
 
   return (
-    <div style={{ padding: "20px" }}>
-      <h1>Attendance History</h1>
+    <div style={styles.container}>
+      <h1 style={styles.heading}>Attendance History</h1>
 
-      <table border="1" cellPadding="10">
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Status</th>
-            <th>Date</th>
-          </tr>
-        </thead>
+      <div style={styles.profileCard}>
+        <h2>{userData.name}</h2>
 
-        <tbody>
-          {records.map((record) => (
-            <tr key={record.id}>
-              <td>{record.studentName}</td>
-              <td>{record.status}</td>
-              <td>{record.date}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+        <p>
+          <strong>Student ID:</strong> {userData.studentId}
+        </p>
+
+        <p>
+          <strong>Class:</strong> {userData.class}
+        </p>
+      </div>
+
+      <div style={styles.tableContainer}>
+        {loading ? (
+          <p>Loading attendance records...</p>
+        ) : records.length === 0 ? (
+          <p>No attendance records found.</p>
+        ) : (
+          <table style={styles.table}>
+            <thead>
+              <tr>
+                <th style={styles.th}>Student</th>
+                <th style={styles.th}>Status</th>
+                <th style={styles.th}>Date</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {records.map((record) => (
+                <tr key={record.id}>
+                  <td style={styles.td}>{record.studentName}</td>
+
+                  <td
+                    style={{
+                      ...styles.td,
+                      color: record.status === "Present" ? "green" : "red",
+                      fontWeight: "bold",
+                    }}
+                  >
+                    {record.status}
+                  </td>
+
+                  <td style={styles.td}>{record.date}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </div>
     </div>
   );
 }
+
+const styles = {
+  container: {
+    padding: "30px",
+    backgroundColor: "#f4f7fc",
+    minHeight: "100vh",
+  },
+
+  heading: {
+    color: "#1565c0",
+    marginBottom: "20px",
+  },
+
+  profileCard: {
+    backgroundColor: "white",
+    padding: "20px",
+    borderRadius: "10px",
+    marginBottom: "20px",
+    boxShadow: "0 2px 10px rgba(0,0,0,0.1)",
+  },
+
+  tableContainer: {
+    backgroundColor: "white",
+    padding: "20px",
+    borderRadius: "10px",
+    boxShadow: "0 2px 10px rgba(0,0,0,0.1)",
+  },
+
+  table: {
+    width: "100%",
+    borderCollapse: "collapse",
+  },
+
+  th: {
+    backgroundColor: "#1565c0",
+    color: "white",
+    padding: "12px",
+    border: "1px solid #ddd",
+  },
+
+  td: {
+    padding: "12px",
+    border: "1px solid #ddd",
+  },
+};
