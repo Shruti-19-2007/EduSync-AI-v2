@@ -1,8 +1,56 @@
 import AttendanceChart from "../components/AttendanceChart";
 import NotificationForm from "../components/NotificationForm";
+import { useEffect, useState } from "react";
+import { db } from "../firebase";
+import { collection, getDocs } from "firebase/firestore";
 
 export default function StudentDashboard({ userData }) {
   console.log("Student Dashboard User:", userData);
+  const [attendanceRecords, setAttendanceRecords] = useState([]);
+  const [attendancePercentage, setAttendancePercentage] = useState(0);
+  const [presentDays, setPresentDays] = useState(0);
+  const [absentDays, setAbsentDays] = useState(0);
+
+  useEffect(() => {
+    if (!userData) return;
+
+    fetchAttendance();
+  }, [userData]);
+
+  const fetchAttendance = async () => {
+    try {
+      const snapshot = await getDocs(collection(db, "attendance"));
+
+      const records = snapshot.docs.map((doc) => ({
+        id: doc.id,
+        ...doc.data(),
+      }));
+
+      const studentRecords = records.filter(
+        (record) => record.studentId === userData.studentId
+      );
+
+      setAttendanceRecords(studentRecords);
+
+      const present = studentRecords.filter(
+        (record) => record.status === "Present"
+      ).length;
+
+      const absent = studentRecords.filter(
+        (record) => record.status === "Absent"
+      ).length;
+
+      const total = present + absent;
+
+      const percentage = total > 0 ? ((present / total) * 100).toFixed(1) : 0;
+
+      setPresentDays(present);
+      setAbsentDays(absent);
+      setAttendancePercentage(percentage);
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   if (!userData) {
     return (
@@ -69,12 +117,12 @@ export default function StudentDashboard({ userData }) {
 
         <div style={styles.card}>
           <h3>Attendance</h3>
-          <p>92%</p>
+          <p>{attendancePercentage}%</p>
         </div>
       </div>
 
       {/* Attendance Chart */}
-      <AttendanceChart present={46} absent={4} />
+      <AttendanceChart present={presentDays} absent={absentDays} />
 
       {/* Attendance History */}
       <div style={styles.historyCard}>
@@ -89,20 +137,24 @@ export default function StudentDashboard({ userData }) {
           </thead>
 
           <tbody>
-            <tr>
-              <td style={styles.td}>01-06-2026</td>
-              <td style={styles.td}>Present</td>
-            </tr>
+            {attendanceRecords
+              .slice(-5)
+              .reverse()
+              .map((record) => (
+                <tr key={record.id}>
+                  <td style={styles.td}>{record.date}</td>
 
-            <tr>
-              <td style={styles.td}>31-05-2026</td>
-              <td style={styles.td}>Present</td>
-            </tr>
-
-            <tr>
-              <td style={styles.td}>30-05-2026</td>
-              <td style={styles.td}>Absent</td>
-            </tr>
+                  <td
+                    style={{
+                      ...styles.td,
+                      color: record.status === "Present" ? "green" : "red",
+                      fontWeight: "bold",
+                    }}
+                  >
+                    {record.status}
+                  </td>
+                </tr>
+              ))}
           </tbody>
         </table>
       </div>

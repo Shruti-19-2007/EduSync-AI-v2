@@ -2,23 +2,17 @@ import { PieChart, Pie, Cell, Tooltip, Legend } from "recharts";
 
 export default function AttendanceChart({ present, absent }) {
   const data = [
-    {
-      name: "Present",
-      value: present,
-    },
-
-    {
-      name: "Absent",
-      value: absent,
-    },
+    { name: "Present", value: present },
+    { name: "Absent", value: absent },
   ];
-
-  const COLORS = ["#4caf50", "#f44336"];
 
   return (
     <div
       style={{
-        marginTop: "40px",
+        background: "white",
+        padding: "20px",
+        marginTop: "20px",
+        borderRadius: "10px",
       }}
     >
       <h2>Attendance Analytics</h2>
@@ -32,13 +26,11 @@ export default function AttendanceChart({ present, absent }) {
           dataKey="value"
           label
         >
-          {data.map((entry, index) => (
-            <Cell key={index} fill={COLORS[index]} />
-          ))}
+          <Cell fill="#4caf50" />
+          <Cell fill="#f44336" />
         </Pie>
 
         <Tooltip />
-
         <Legend />
       </PieChart>
     </div>

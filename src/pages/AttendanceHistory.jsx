@@ -21,27 +21,31 @@ export default function AttendanceHistory({ userData }) {
         ...doc.data(),
       }));
 
-      // If attendance records contain studentId
-      const filteredData = attendanceData.filter(
+      const studentRecords = attendanceData.filter(
         (record) => record.studentId === userData.studentId
       );
 
-      setRecords(filteredData);
+      setRecords(studentRecords);
       setLoading(false);
     } catch (error) {
-      console.log(error);
+      console.log("Attendance Error:", error);
       setLoading(false);
     }
   };
 
   if (!userData) {
-    return <h2 style={{ padding: "30px" }}>Loading User...</h2>;
+    return (
+      <div style={{ padding: "30px" }}>
+        <h2>Loading User Data...</h2>
+      </div>
+    );
   }
 
   return (
     <div style={styles.container}>
       <h1 style={styles.heading}>Attendance History</h1>
 
+      {/* Student Profile */}
       <div style={styles.profileCard}>
         <h2>{userData.name}</h2>
 
@@ -52,8 +56,13 @@ export default function AttendanceHistory({ userData }) {
         <p>
           <strong>Class:</strong> {userData.class}
         </p>
+
+        <p>
+          <strong>Email:</strong> {userData.email}
+        </p>
       </div>
 
+      {/* Attendance Table */}
       <div style={styles.tableContainer}>
         {loading ? (
           <p>Loading attendance records...</p>
@@ -63,7 +72,7 @@ export default function AttendanceHistory({ userData }) {
           <table style={styles.table}>
             <thead>
               <tr>
-                <th style={styles.th}>Student</th>
+                <th style={styles.th}>Student Name</th>
                 <th style={styles.th}>Status</th>
                 <th style={styles.th}>Date</th>
               </tr>
@@ -137,5 +146,6 @@ const styles = {
   td: {
     padding: "12px",
     border: "1px solid #ddd",
+    textAlign: "center",
   },
 };
