@@ -7,21 +7,26 @@ export default function HomeworkPage({ userData }) {
   const [answers, setAnswers] = useState({});
 
   useEffect(() => {
+    if (!userData) return;
+
     fetchHomework();
-  }, []);
+  }, [userData]);
 
   const fetchHomework = async () => {
-    const snapshot = await getDocs(collection(db, "homework"));
-    console.log("Homework User:", userData);
+    try {
+      const snapshot = await getDocs(collection(db, "homework"));
 
-    const data = snapshot.docs
-      .map((doc) => ({
+      const data = snapshot.docs.map((doc) => ({
         id: doc.id,
         ...doc.data(),
-      }))
-      .filter((hw) => hw.class === userData.class);
+      }));
 
-    setHomeworks(data);
+      setHomeworks(data);
+
+      console.log("Homework:", data);
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   const submitHomework = async (hw) => {
@@ -32,19 +37,19 @@ export default function HomeworkPage({ userData }) {
 
     try {
       await addDoc(collection(db, "submissions"), {
-        studentName: "Rahul Sharma",
+        studentId: userData.studentId,
+        studentName: userData.name,
 
-        homeworkTitle: homeworks.find((hw) => hw.id === homeworkId)?.title,
+        homeworkId: hw.id,
+        homeworkTitle: hw.title,
 
-        homeworkId,
-
-        fileUrl: downloadURL,
+        submissionText: answers[hw.id],
 
         status: "Submitted",
+        reviewed: false,
+        feedback: "",
 
         submittedAt: new Date().toLocaleString(),
-
-        feedback: "",
       });
 
       alert("Homework Submitted Successfully");
@@ -63,39 +68,43 @@ export default function HomeworkPage({ userData }) {
     <div style={styles.page}>
       <h1 style={styles.heading}>My Homework</h1>
 
-      {homeworks.map((hw) => (
-        <div key={hw.id} style={styles.card}>
-          <h2>{hw.title}</h2>
+      {homeworks.length === 0 ? (
+        <p>No homework assigned.</p>
+      ) : (
+        homeworks.map((hw) => (
+          <div key={hw.id} style={styles.card}>
+            <h2>{hw.title}</h2>
 
-          <p>
-            <strong>Subject:</strong> {hw.subject}
-          </p>
+            <p>
+              <strong>Subject:</strong> {hw.subject}
+            </p>
 
-          <p>
-            <strong>Task:</strong> {hw.task}
-          </p>
+            <p>
+              <strong>Task:</strong> {hw.task}
+            </p>
 
-          <p>
-            <strong>Deadline:</strong> {hw.deadline}
-          </p>
+            <p>
+              <strong>Deadline:</strong> {hw.deadline}
+            </p>
 
-          <textarea
-            placeholder="Write your homework answer here..."
-            value={answers[hw.id] || ""}
-            onChange={(e) =>
-              setAnswers({
-                ...answers,
-                [hw.id]: e.target.value,
-              })
-            }
-            style={styles.textarea}
-          />
+            <textarea
+              placeholder="Write your answer here..."
+              value={answers[hw.id] || ""}
+              onChange={(e) =>
+                setAnswers({
+                  ...answers,
+                  [hw.id]: e.target.value,
+                })
+              }
+              style={styles.textarea}
+            />
 
-          <button style={styles.button} onClick={() => submitHomework(hw)}>
-            Submit Homework
-          </button>
-        </div>
-      ))}
+            <button style={styles.button} onClick={() => submitHomework(hw)}>
+              Submit Homework
+            </button>
+          </div>
+        ))
+      )}
     </div>
   );
 }

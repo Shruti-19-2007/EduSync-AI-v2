@@ -33,26 +33,27 @@ export default function StudentSubmissions() {
         reviewed: true,
       });
 
-      alert("Feedback Saved");
+      alert("Feedback Saved Successfully");
 
       fetchSubmissions();
     } catch (error) {
       console.log(error);
+      alert("Failed to save feedback");
     }
   };
 
   return (
     <div style={styles.container}>
-      <h1>Student Submissions</h1>
+      <h1 style={styles.heading}>Student Homework Submissions</h1>
 
       <table style={styles.table}>
         <thead>
           <tr>
             <th style={styles.th}>Student</th>
             <th style={styles.th}>Homework</th>
+            <th style={styles.th}>Submission</th>
             <th style={styles.th}>Submitted On</th>
             <th style={styles.th}>Status</th>
-            <th style={styles.th}>File</th>
             <th style={styles.th}>Feedback</th>
             <th style={styles.th}>Action</th>
           </tr>
@@ -65,14 +66,20 @@ export default function StudentSubmissions() {
 
               <td style={styles.td}>{submission.homeworkTitle}</td>
 
+              <td style={styles.td}>
+                <div style={styles.answerBox}>{submission.submissionText}</div>
+              </td>
+
               <td style={styles.td}>{submission.submittedAt}</td>
 
-              <td style={styles.td}>{submission.status}</td>
-
-              <td style={styles.td}>
-                <a href={submission.fileUrl} target="_blank" rel="noreferrer">
-                  View File
-                </a>
+              <td
+                style={{
+                  ...styles.td,
+                  color: submission.status === "Submitted" ? "green" : "red",
+                  fontWeight: "bold",
+                }}
+              >
+                {submission.status}
               </td>
 
               <td style={styles.td}>
@@ -109,37 +116,54 @@ export default function StudentSubmissions() {
 const styles = {
   container: {
     padding: "30px",
+    backgroundColor: "#f4f7fc",
+    minHeight: "100vh",
+  },
+
+  heading: {
+    color: "#1565c0",
+    marginBottom: "20px",
   },
 
   table: {
     width: "100%",
     borderCollapse: "collapse",
-    marginTop: "20px",
+    backgroundColor: "white",
   },
 
   th: {
     backgroundColor: "#1565c0",
     color: "white",
     padding: "12px",
-    border: "1px solid #ccc",
+    border: "1px solid #ddd",
   },
 
   td: {
     padding: "12px",
-    border: "1px solid #ccc",
+    border: "1px solid #ddd",
+    verticalAlign: "top",
+  },
+
+  answerBox: {
+    maxHeight: "120px",
+    overflowY: "auto",
+    whiteSpace: "pre-wrap",
+    fontSize: "14px",
   },
 
   input: {
     width: "180px",
     padding: "8px",
+    borderRadius: "5px",
+    border: "1px solid #ccc",
   },
 
   button: {
     backgroundColor: "#1565c0",
     color: "white",
     border: "none",
-    padding: "8px 12px",
-    cursor: "pointer",
+    padding: "8px 14px",
     borderRadius: "5px",
+    cursor: "pointer",
   },
 };
