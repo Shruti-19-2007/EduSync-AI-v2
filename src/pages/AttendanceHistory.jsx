@@ -81,12 +81,12 @@ export default function AttendanceHistory({ userData }) {
             <tbody>
               {records.map((record) => (
                 <tr key={record.id}>
-                  <td style={styles.td}>{record.studentName}</td>
+                  <td style={styles.td}>{record.name}</td>
 
                   <td
                     style={{
                       ...styles.td,
-                      color: record.status === "Present" ? "green" : "red",
+                      color: record.status === "present" ? "green" : "red",
                       fontWeight: "bold",
                     }}
                   >

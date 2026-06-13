@@ -33,11 +33,11 @@ export default function StudentDashboard({ userData }) {
       setAttendanceRecords(studentRecords);
 
       const present = studentRecords.filter(
-        (record) => record.status === "Present"
+        (record) => record.status === "present"
       ).length;
 
       const absent = studentRecords.filter(
-        (record) => record.status === "Absent"
+        (record) => record.status === "absent"
       ).length;
 
       const total = present + absent;
@@ -59,6 +59,11 @@ export default function StudentDashboard({ userData }) {
       </div>
     );
   }
+
+  console.log("Present Days:", presentDays);
+  console.log("Absent Days:", absentDays);
+  console.log("Attendance Records:", attendanceRecords);
+  console.log("Student ID:", userData.studentId);
 
   return (
     <div style={styles.container}>
@@ -147,7 +152,7 @@ export default function StudentDashboard({ userData }) {
                   <td
                     style={{
                       ...styles.td,
-                      color: record.status === "Present" ? "green" : "red",
+                      color: record.status === "present" ? "green" : "red",
                       fontWeight: "bold",
                     }}
                   >
